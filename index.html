@@ -12,16 +12,29 @@
 <meta property="og:image" content="https://crashwoodgame.com/img/og.jpg">
 <meta property="og:url" content="https://crashwoodgame.com/">
 <meta name="twitter:card" content="summary_large_image">
+<meta property="og:site_name" content="Crashwood">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:video" content="https://crashwoodgame.com/zwiastun.mp4">
 <meta name="theme-color" content="#120f0b">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/rubik-a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/img/hero_oboz.webp" as="image" media="(min-width:901px)" fetchpriority="high">
+<link rel="preload" href="/img/hero_oboz_m.webp" as="image" media="(max-width:900px)" fetchpriority="high">
+<link rel="alternate" hreflang="en" href="https://crashwoodgame.com/?lang=en">
+<link rel="alternate" hreflang="pl" href="https://crashwoodgame.com/?lang=pl">
+<link rel="alternate" hreflang="x-default" href="https://crashwoodgame.com/">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"VideoGame","name":"Crashwood: Survive the Night","url":"https://crashwoodgame.com/","image":"https://crashwoodgame.com/img/og.jpg","gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"Game","genre":["Survival","Tower defense","Action"],"author":{"@type":"Person","name":"Kamil Pęcherski"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+{"@context": "https://schema.org", "@type": "VideoGame", "name": "Crashwood: Survive the Night", "alternateName": "Crashwood", "url": "https://crashwoodgame.com/", "image": "https://crashwoodgame.com/img/og.jpg", "description": "Survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies. A pixel-art survival and base-defense game for Android.", "gamePlatform": "Android", "operatingSystem": "Android 7.0+", "applicationCategory": "Game", "genre": ["Survival", "Tower defense", "Action"], "inLanguage": ["en", "pl", "de", "es", "pt-BR", "uk"], "playMode": ["SinglePlayer", "CoOp"], "author": {"@type": "Person", "name": "Kamil Pęcherski"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "trailer": {"@type": "VideoObject", "name": "Crashwood trailer", "description": "Crashwood gameplay trailer", "thumbnailUrl": "https://crashwoodgame.com/img/zwiastun.jpg", "contentUrl": "https://crashwoodgame.com/zwiastun.mp4", "uploadDate": "2026-12-04"}, "screenshot": ["https://crashwoodgame.com/img/en/01_horda.webp"]}
 </script>
 <style>
+@font-face{font-family:"Rubik Dirt";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rubikdirt-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
+@font-face{font-family:"Rubik Dirt";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rubikdirt-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+@font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
+@font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 :root{
   --night:#0e0c09;--bg:#15110c;--bg2:#1c1710;--line:#3b2f20;
   --fg:#f4ecdc;--muted:#bcae94;--paper:#e9dcb8;--ink:#3a2a18;
@@ -77,11 +90,11 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
 /* ---------- wood button (game GUI texture) ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;cursor:pointer;
   font-family:"Rubik Dirt",Rubik,sans-serif;font-size:1.25rem;letter-spacing:.03em;color:#fff;
-  padding:4px 16px 6px;border:solid transparent;border-width:14px 18px 20px;border-image:url(img/ui/btn_green.png) 40 46 52 fill / 14px 18px 20px stretch;
+  padding:4px 16px 6px;border:solid transparent;border-width:14px 18px 20px;border-image:url(img/ui/btn_green.webp) 40 46 52 fill / 14px 18px 20px stretch;
   text-shadow:0 2px 0 rgba(0,0,0,.45);transition:transform .12s,filter .12s;min-height:72px}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
 .btn:active{transform:translateY(1px)}
-.btn.brown{border-image-source:url(img/ui/btn_brown.png)}
+.btn.brown{border-image-source:url(img/ui/btn_brown.webp)}
 .btn svg{width:22px;height:22px;flex:none}
 .btn .sub{display:block;font:500 .72rem Rubik,sans-serif;letter-spacing:0;opacity:.9;margin-top:-2px}
 
@@ -102,7 +115,7 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
 .chip{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:500;backdrop-filter:blur(4px)}
-.walker{position:absolute;bottom:30px;left:0;z-index:4;width:72px;height:96px;background:url(img/rozbitkowie/gracz_walk.png) 0 0/576px 96px;
+.walker{position:absolute;bottom:30px;left:0;z-index:4;width:72px;height:96px;background:url(img/rozbitkowie/gracz_walk.webp) 0 0/576px 96px;
   animation:walk .8s steps(8) infinite,cross 28s linear infinite;pointer-events:none}
 @keyframes walk{to{background-position:-576px 0}}
 @keyframes cross{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 40px))}}
@@ -121,7 +134,7 @@ h2 em{font-style:normal;color:var(--acc2)}
 .center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
 .alt{background:var(--bg2)}
 .grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.paper{border:solid transparent;border-width:18px;border-image:url(img/ui/paper.png) 30 fill / 18px stretch;color:var(--ink);padding:6px 8px}
+.paper{border:solid transparent;border-width:18px;border-image:url(img/ui/paper.webp) 30 fill / 18px stretch;color:var(--ink);padding:6px 8px}
 
 /* story + trailer */
 .story{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
@@ -137,7 +150,7 @@ h2 em{font-style:normal;color:var(--acc2)}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .feat{position:relative;padding:26px 22px 22px;border-radius:16px;background:linear-gradient(180deg,#2a2116,#211a11);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
 .feat:hover{transform:translateY(-4px);border-color:#5a4529}
-.feat .ic{width:68px;height:68px;border:solid transparent;border-width:8px;border-image:url(img/ui/tile.png) 26 fill / 8px stretch;display:grid;place-items:center;margin-bottom:14px}
+.feat .ic{width:68px;height:68px;border:solid transparent;border-width:8px;border-image:url(img/ui/tile.webp) 26 fill / 8px stretch;display:grid;place-items:center;margin-bottom:14px}
 .feat .ic img{width:40px;height:40px}
 .feat h3{margin:0 0 6px;font-size:1.15rem}
 .feat p{margin:0;color:var(--muted);font-size:.97rem}
@@ -241,7 +254,7 @@ details p{margin:10px 0 2px;color:var(--muted)}
 footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 40px;color:var(--muted);font-size:.93rem}
 .foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
 .foot img.l{height:34px;width:auto;margin-bottom:12px}
-.foot h4{margin:0 0 10px;color:var(--fg);font-size:.95rem}
+.foot h3{margin:0 0 10px;color:var(--fg);font-size:.95rem}
 .foot a{color:var(--muted);text-decoration:none;display:block;margin:4px 0}
 .foot a:hover{color:var(--acc2)}
 .copy{margin-top:30px;padding-top:18px;border-top:1px solid #241d14;font-size:.84rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
@@ -274,7 +287,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
 .rail-hint i{width:7px;height:7px;border-radius:50%;background:#4a3c28;transition:background .2s,width .2s}
 .rail-hint i.on{background:var(--acc);width:18px;border-radius:4px}
 @media (max-width:760px){
-  section{padding:56px 0}
+  section{padding:44px 0}
   h2{font-size:clamp(1.8rem,8vw,2.3rem)}
   .lead{font-size:1rem;margin-bottom:24px}
   .hero .wrap{padding-top:96px;padding-bottom:120px}
@@ -329,7 +342,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
 <body>
 
 <nav class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Crashwood"><img src="img/logo.png" alt="Crashwood" width="174" height="26"></a>
+  <a class="brand" href="#top" aria-label="Crashwood"><img src="img/logo_800.webp" alt="Crashwood" width="174" height="26"></a>
   <div class="links">
     <a href="#story"><span class="en">Story</span><span class="pl">Fabuła</span></a>
     <a href="#features"><span class="en">Features</span><span class="pl">Gra</span></a>
@@ -345,7 +358,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   </div>
   <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
 </div></nav>
-<div class="drawer" id="drawer" aria-hidden="true">
+<div class="drawer" id="drawer" aria-hidden="true" inert>
   <a href="#story"><span class="en">Story</span><span class="pl">Fabuła</span></a>
   <a href="#features"><span class="en">Features</span><span class="pl">Gra</span></a>
   <a href="#bestiary"><span class="en">Bestiary</span><span class="pl">Bestiariusz</span></a>
@@ -361,7 +374,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   <div class="hero-bg" role="img" aria-label="Night camp under attack by a zombie horde"></div>
   <div class="embers" id="embers" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 style="margin:0"><img class="logo" src="img/logo.png" alt="Crashwood" width="1100" height="164"></h1>
+    <h1 style="margin:0"><img class="logo" src="img/logo.webp" srcset="img/logo_800.webp 800w, img/logo.webp 1100w" sizes="(max-width:820px) 92vw, 760px" alt="Crashwood" width="1100" height="164" fetchpriority="high"></h1>
     <p class="sub-title"><span class="en">SURVIVE THE NIGHT</span><span class="pl">PRZETRWAJ NOC</span></p>
     <p class="tag">
       <span class="en">Your plane went down over a dark forest. Pitch your tent, find the other survivors and hold your camp against 100 waves of the undead.</span>
@@ -425,12 +438,12 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
       <p class="lead"><span class="en">Between waves you have a few precious minutes to roam the forest. Then the horde comes, and everything you built has to hold.</span><span class="pl">Między falami masz kilka cennych minut na wyprawę do lasu. Potem nadchodzi horda i wszystko, co zbudowałeś, musi wytrzymać.</span></p>
     </div>
     <div class="features">
-      <div class="feat rv"><div class="ic"><img src="img/ikony/skull.png" alt=""></div><h3><span class="en">100 waves of the undead</span><span class="pl">100 fal nieumarłych</span></h3><p><span class="en">Runners, tanks, spitters, exploders and armored zombies, plus a boss every 10 waves. Every night is harder than the last.</span><span class="pl">Biegacze, czołgi, plujący, wybuchający i opancerzeni, a co 10 fal boss. Każda noc jest trudniejsza od poprzedniej.</span></p><span class="big">100</span></div>
-      <div class="feat rv"><div class="ic"><img src="img/ikony/tent.png" alt=""></div><h3><span class="en">Build and upgrade your camp</span><span class="pl">Buduj i ulepszaj obóz</span></h3><p><span class="en">Grow the tent from a sleeping spot into a base with workbenches, a kitchen and an armory. Add barricades, moats, palisades, towers and turrets.</span><span class="pl">Rozbuduj namiot od miejsca do spania do bazy z warsztatem, kuchnią i zbrojownią. Dokładaj barykady, fosy, palisady, wieże i działka.</span></p></div>
-      <div class="feat rv"><div class="ic"><img src="img/ikony/crossbow.png" alt=""></div><h3><span class="en">An arsenal to earn</span><span class="pl">Arsenał do zdobycia</span></h3><p><span class="en">Axe, pistol, rifle, shotgun, bow, crossbow, flamethrower, mines and grenades. Upgrade power, sights, triggers and magazines.</span><span class="pl">Siekiera, pistolet, karabin, strzelba, łuk, kusza, miotacz ognia, miny i granaty. Ulepszaj moc, celownik, spust i magazynek.</span></p></div>
-      <div class="feat rv"><div class="ic"><img src="img/ikony/storm.png" alt=""></div><h3><span class="en">Day, night and weather</span><span class="pl">Dzień, noc i pogoda</span></h3><p><span class="en">A full day cycle every six waves. Nights are pitch black, fog hides the horde, rain weakens fires and lightning can set the forest ablaze.</span><span class="pl">Pełna doba co sześć fal. Noce są czarne jak smoła, mgła ukrywa hordę, deszcz osłabia ogniska, a pioruny potrafią podpalić las.</span></p></div>
-      <div class="feat rv"><div class="ic"><img src="img/ikony/journal.png" alt=""></div><h3><span class="en">A new forest every run</span><span class="pl">Nowy las w każdej grze</span></h3><p><span class="en">Randomly generated maps with rivers, lakes and multi-room caves full of bats, spiders, traps and story notes about what really happened.</span><span class="pl">Losowe mapy z rzekami, jeziorami i wielokomorowymi jaskiniami pełnymi nietoperzy, pająków, pułapek i notatek o tym, co tu się naprawdę stało.</span></p></div>
-      <div class="feat rv"><div class="ic"><img src="img/ikony/paw.png" alt=""></div><h3><span class="en">Survive, not just shoot</span><span class="pl">Przetrwanie, nie tylko strzelanie</span></h3><p><span class="en">Chop trees, hunt, fish and cook at the campfire. Keep your hunger in check, tame loyal dogs and spend skill points in three branches.</span><span class="pl">Ścinaj drzewa, poluj, łów ryby i piecz przy ognisku. Pilnuj głodu, oswajaj wierne psy i rozdawaj punkty w trzech gałęziach umiejętności.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/skull.webp" alt=""></div><h3><span class="en">100 waves of the undead</span><span class="pl">100 fal nieumarłych</span></h3><p><span class="en">Runners, tanks, spitters, exploders and armored zombies, plus a boss every 10 waves. Every night is harder than the last.</span><span class="pl">Biegacze, czołgi, plujący, wybuchający i opancerzeni, a co 10 fal boss. Każda noc jest trudniejsza od poprzedniej.</span></p><span class="big">100</span></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/tent.webp" alt=""></div><h3><span class="en">Build and upgrade your camp</span><span class="pl">Buduj i ulepszaj obóz</span></h3><p><span class="en">Grow the tent from a sleeping spot into a base with workbenches, a kitchen and an armory. Add barricades, moats, palisades, towers and turrets.</span><span class="pl">Rozbuduj namiot od miejsca do spania do bazy z warsztatem, kuchnią i zbrojownią. Dokładaj barykady, fosy, palisady, wieże i działka.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/crossbow.webp" alt=""></div><h3><span class="en">An arsenal to earn</span><span class="pl">Arsenał do zdobycia</span></h3><p><span class="en">Axe, pistol, rifle, shotgun, bow, crossbow, flamethrower, mines and grenades. Upgrade power, sights, triggers and magazines.</span><span class="pl">Siekiera, pistolet, karabin, strzelba, łuk, kusza, miotacz ognia, miny i granaty. Ulepszaj moc, celownik, spust i magazynek.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/storm.webp" alt=""></div><h3><span class="en">Day, night and weather</span><span class="pl">Dzień, noc i pogoda</span></h3><p><span class="en">A full day cycle every six waves. Nights are pitch black, fog hides the horde, rain weakens fires and lightning can set the forest ablaze.</span><span class="pl">Pełna doba co sześć fal. Noce są czarne jak smoła, mgła ukrywa hordę, deszcz osłabia ogniska, a pioruny potrafią podpalić las.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/journal.webp" alt=""></div><h3><span class="en">A new forest every run</span><span class="pl">Nowy las w każdej grze</span></h3><p><span class="en">Randomly generated maps with rivers, lakes and multi-room caves full of bats, spiders, traps and story notes about what really happened.</span><span class="pl">Losowe mapy z rzekami, jeziorami i wielokomorowymi jaskiniami pełnymi nietoperzy, pająków, pułapek i notatek o tym, co tu się naprawdę stało.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/paw.webp" alt=""></div><h3><span class="en">Survive, not just shoot</span><span class="pl">Przetrwanie, nie tylko strzelanie</span></h3><p><span class="en">Chop trees, hunt, fish and cook at the campfire. Keep your hunger in check, tame loyal dogs and spend skill points in three branches.</span><span class="pl">Ścinaj drzewa, poluj, łów ryby i piecz przy ognisku. Pilnuj głodu, oswajaj wierne psy i rozdawaj punkty w trzech gałęziach umiejętności.</span></p></div>
     </div>
   </div>
 </section>
@@ -500,10 +513,10 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
       <h2><span class="en">How long can <em>you</em> last?</span><span class="pl">Ile <em>wytrzymasz?</em></span></h2>
     </div>
     <div class="modes">
-      <div class="mode rv"><img class="ic" src="img/ikony/tent.png" alt=""><h3><span class="en">Expeditions</span><span class="pl">Wyprawy</span></h3><p><span class="en">Runs of 12 waves. Bring dog tags home and grow a permanent camp between expeditions.</span><span class="pl">Wyprawy po 12 fal. Przynoś nieśmiertelniki i rozbudowuj stały obóz między wyprawami.</span></p></div>
-      <div class="mode rv"><img class="ic" src="img/ikony/skull.png" alt=""><h3>Hardcore</h3><p><span class="en">One life, no second chances. The full 100 waves for those who like it brutal.</span><span class="pl">Jedno życie, bez drugiej szansy. Pełne 100 fal dla tych, którzy lubią brutalnie.</span></p></div>
-      <div class="mode rv"><img class="ic" src="img/ikony/trophy.png" alt=""><h3><span class="en">Endless + NG+</span><span class="pl">Bez końca + NG+</span></h3><p><span class="en">Beat the story and keep going: endless waves, mutations after wave 50 and New Game+.</span><span class="pl">Ukończ fabułę i graj dalej: fale bez końca, mutacje po 50. fali i Nowa Gra+.</span></p></div>
-      <div class="mode rv"><img class="ic" src="img/ikony/wifi.png" alt=""><h3><span class="en">Co-op</span><span class="pl">Kooperacja</span></h3><p><span class="en">Two phones, one Wi-Fi. Each player has their own tent, the horde is shared.</span><span class="pl">Dwa telefony, jedno Wi-Fi. Każdy ma swój namiot, horda jest wspólna.</span></p></div>
+      <div class="mode rv"><img class="ic" src="img/ikony/tent.webp" alt=""><h3><span class="en">Expeditions</span><span class="pl">Wyprawy</span></h3><p><span class="en">Runs of 12 waves. Bring dog tags home and grow a permanent camp between expeditions.</span><span class="pl">Wyprawy po 12 fal. Przynoś nieśmiertelniki i rozbudowuj stały obóz między wyprawami.</span></p></div>
+      <div class="mode rv"><img class="ic" src="img/ikony/skull.webp" alt=""><h3>Hardcore</h3><p><span class="en">One life, no second chances. The full 100 waves for those who like it brutal.</span><span class="pl">Jedno życie, bez drugiej szansy. Pełne 100 fal dla tych, którzy lubią brutalnie.</span></p></div>
+      <div class="mode rv"><img class="ic" src="img/ikony/trophy.webp" alt=""><h3><span class="en">Endless + NG+</span><span class="pl">Bez końca + NG+</span></h3><p><span class="en">Beat the story and keep going: endless waves, mutations after wave 50 and New Game+.</span><span class="pl">Ukończ fabułę i graj dalej: fale bez końca, mutacje po 50. fali i Nowa Gra+.</span></p></div>
+      <div class="mode rv"><img class="ic" src="img/ikony/wifi.webp" alt=""><h3><span class="en">Co-op</span><span class="pl">Kooperacja</span></h3><p><span class="en">Two phones, one Wi-Fi. Each player has their own tent, the horde is shared.</span><span class="pl">Dwa telefony, jedno Wi-Fi. Każdy ma swój namiot, horda jest wspólna.</span></p></div>
     </div>
   </div>
 </section>
@@ -652,17 +665,17 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   <div class="wrap">
     <div class="foot">
       <div>
-        <img class="l" src="img/logo.png" alt="Crashwood" width="228" height="34">
+        <img class="l" src="img/logo_800.webp" loading="lazy" alt="Crashwood" width="228" height="34">
         <p style="margin:0;max-width:340px"><span class="en">An indie survival game made in Poland by Kamil Pęcherski and Maksymilian P.</span><span class="pl">Niezależna gra survivalowa tworzona w Polsce przez Kamila Pęcherskiego i Maksymiliana P.</span></p>
       </div>
       <div>
-        <h4><span class="en">Game</span><span class="pl">Gra</span></h4>
+        <h3 class="fh"><span class="en">Game</span><span class="pl">Gra</span></h3>
         <a href="#updates"><span class="en">Patch notes</span><span class="pl">Dziennik zmian</span></a>
         <a href="#join"><span class="en">Join the beta</span><span class="pl">Dołącz do testów</span></a>
         <a href="/privacy/"><span class="en">Privacy policy</span><span class="pl">Polityka prywatności</span></a>
       </div>
       <div>
-        <h4><span class="en">Press &amp; contact</span><span class="pl">Prasa i kontakt</span></h4>
+        <h3 class="fh"><span class="en">Press &amp; contact</span><span class="pl">Prasa i kontakt</span></h3>
         <a href="crashwood-presskit.zip" download><span class="en">Press kit (logo, icon, screenshots)</span><span class="pl">Press kit (logo, ikona, zrzuty)</span></a>
         <a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>
       </div>
@@ -686,21 +699,21 @@ const SHOTS = ["01_horda","02_boss","03_bronie","04_rozbitkowie","05_namiot","06
 
 // [id, sheet, frameW, frameH, frames, scale, wave EN, wave PL, name EN, name PL, desc EN, desc PL, boss]
 const BEASTS = [
- ["normal","normal_walk.png",96,128,9,1.05,"Wave 1","Fala 1","Zombie","Zombie","Slow but relentless. There are always more of them.","Powolny, ale nieustępliwy. Zawsze jest ich więcej."],
- ["fast","fast_walk.png",96,128,9,1.05,"Wave 1","Fala 1","Runner","Biegacz","Fragile and fast. Gets to you before you reload.","Kruchy i szybki. Dopada cię, zanim przeładujesz."],
- ["dog","dog_walk.png",96,96,12,1.15,"Wave 3","Fala 3","Zombie dog","Zombie-pies","Hunts in packs and always goes for you, not the camp.","Poluje w stadzie i zawsze goni ciebie, nie obóz."],
- ["tank","tank_walk.png",125,166,9,.85,"Wave 4","Fala 4","Tank","Czołg","A wall of rotten muscle that tears through barricades.","Ściana zgniłych mięśni, która przebija się przez barykady."],
- ["spitter","spitter_walk.png",96,128,9,1.05,"Wave 4","Fala 4","Spitter","Plujący","Spits acid from range and leaves burning puddles.","Pluje kwasem z daleka i zostawia parzące kałuże."],
- ["bloater","bloater_walk.png",115,154,9,.9,"Wave 5","Fala 5","Bloater","Wybuchający","Explodes next to you, or when it dies. Keep your distance.","Wybucha obok ciebie albo gdy zginie. Trzymaj dystans."],
- ["helmet","helmet_walk.png",96,128,9,1.05,"Wave 6","Fala 6","Armored zombie","Zombie w hełmie","Bullets bounce off the front. Flank it.","Kule od przodu się odbijają. Zajdź go z boku."],
- ["fur","fur_walk.png",96,128,9,1.05,"Winter","Zima","Fur coat zombie","Zombie w kożuchu","Shows up when snow falls. Tough and hard to stop.","Pojawia się, gdy spadnie śnieg. Wytrzymały i trudny do zatrzymania."],
- ["wolf","wolf_walk.png",96,96,12,1.15,"Winter","Zima","Grey wolf","Szary wilk","The fastest thing in the forest. Comes in packs.","Najszybsze stworzenie w lesie. Przychodzi watahą."],
- ["alpha","alpha_walk.png",96,96,12,1.3,"Winter","Zima","Alpha wolf","Wilk alfa","Leads the pack and howls to make every wolf faster.","Prowadzi watahę i wyciem przyspiesza wszystkie wilki."],
- ["brute","brute_walk.png",173,230,9,.65,"Every 10 waves","Co 10 fal","The Butcher","Rzeźnik","A colossal boss whose ground slam sends a shockwave through your camp.","Ogromny boss, którego uderzenie w ziemię wysyła falę uderzeniową przez obóz.",1],
- ["chief","tank_walk.png",125,166,9,.95,"Every 5 waves","Co 5 fal","The Chief","Herszt","An enraged tank that leads the wave. Drops a trophy helmet.","Rozwścieczony czołg prowadzący falę. Zostawia hełm na trofeum.",1],
- ["bear","bear_walk.png",176,176,7,.85,"Cave","Jaskinia","Cave bear","Niedźwiedź","Guards the treasure deep in a cave. Charges without warning.","Pilnuje skarbu w głębi jaskini. Szarżuje bez ostrzeżenia.",1],
- ["swamp","swamp_walk.png",125,166,9,.9,"Swamp cave","Bagienna jaskinia","Swamp thing","Bagiennik","Rises from the swamp cave and spits corrosive acid.","Wyłania się z bagiennej jaskini i pluje żrącym kwasem.",1],
- ["patient","brute_walk.png",173,230,9,.65,"???","???","Patient Zero","Pacjent Zero","Where it all began. Hidden somewhere beneath the forest.","Tu wszystko się zaczęło. Ukryty gdzieś pod lasem.",2],
+ ["normal","normal_walk.webp",96,128,9,1.05,"Wave 1","Fala 1","Zombie","Zombie","Slow but relentless. There are always more of them.","Powolny, ale nieustępliwy. Zawsze jest ich więcej."],
+ ["fast","fast_walk.webp",96,128,9,1.05,"Wave 1","Fala 1","Runner","Biegacz","Fragile and fast. Gets to you before you reload.","Kruchy i szybki. Dopada cię, zanim przeładujesz."],
+ ["dog","dog_walk.webp",96,96,12,1.15,"Wave 3","Fala 3","Zombie dog","Zombie-pies","Hunts in packs and always goes for you, not the camp.","Poluje w stadzie i zawsze goni ciebie, nie obóz."],
+ ["tank","tank_walk.webp",125,166,9,.85,"Wave 4","Fala 4","Tank","Czołg","A wall of rotten muscle that tears through barricades.","Ściana zgniłych mięśni, która przebija się przez barykady."],
+ ["spitter","spitter_walk.webp",96,128,9,1.05,"Wave 4","Fala 4","Spitter","Plujący","Spits acid from range and leaves burning puddles.","Pluje kwasem z daleka i zostawia parzące kałuże."],
+ ["bloater","bloater_walk.webp",115,154,9,.9,"Wave 5","Fala 5","Bloater","Wybuchający","Explodes next to you, or when it dies. Keep your distance.","Wybucha obok ciebie albo gdy zginie. Trzymaj dystans."],
+ ["helmet","helmet_walk.webp",96,128,9,1.05,"Wave 6","Fala 6","Armored zombie","Zombie w hełmie","Bullets bounce off the front. Flank it.","Kule od przodu się odbijają. Zajdź go z boku."],
+ ["fur","fur_walk.webp",96,128,9,1.05,"Winter","Zima","Fur coat zombie","Zombie w kożuchu","Shows up when snow falls. Tough and hard to stop.","Pojawia się, gdy spadnie śnieg. Wytrzymały i trudny do zatrzymania."],
+ ["wolf","wolf_walk.webp",96,96,12,1.15,"Winter","Zima","Grey wolf","Szary wilk","The fastest thing in the forest. Comes in packs.","Najszybsze stworzenie w lesie. Przychodzi watahą."],
+ ["alpha","alpha_walk.webp",96,96,12,1.3,"Winter","Zima","Alpha wolf","Wilk alfa","Leads the pack and howls to make every wolf faster.","Prowadzi watahę i wyciem przyspiesza wszystkie wilki."],
+ ["brute","brute_walk.webp",173,230,9,.65,"Every 10 waves","Co 10 fal","The Butcher","Rzeźnik","A colossal boss whose ground slam sends a shockwave through your camp.","Ogromny boss, którego uderzenie w ziemię wysyła falę uderzeniową przez obóz.",1],
+ ["chief","tank_walk.webp",125,166,9,.95,"Every 5 waves","Co 5 fal","The Chief","Herszt","An enraged tank that leads the wave. Drops a trophy helmet.","Rozwścieczony czołg prowadzący falę. Zostawia hełm na trofeum.",1],
+ ["bear","bear_walk.webp",176,176,7,.85,"Cave","Jaskinia","Cave bear","Niedźwiedź","Guards the treasure deep in a cave. Charges without warning.","Pilnuje skarbu w głębi jaskini. Szarżuje bez ostrzeżenia.",1],
+ ["swamp","swamp_walk.webp",125,166,9,.9,"Swamp cave","Bagienna jaskinia","Swamp thing","Bagiennik","Rises from the swamp cave and spits corrosive acid.","Wyłania się z bagiennej jaskini i pluje żrącym kwasem.",1],
+ ["patient","brute_walk.webp",173,230,9,.65,"???","???","Patient Zero","Pacjent Zero","Where it all began. Hidden somewhere beneath the forest.","Tu wszystko się zaczęło. Ukryty gdzieś pod lasem.",2],
 ];
 
 const SURV = [
@@ -736,7 +749,7 @@ function renderSurvivors(){
   const box=document.getElementById("survivors-grid");
   SURV.forEach(s=>{
     const [id,name,rEn,rPl,iEn,iPl,dEn,dPl]=s;
-    box.appendChild(el(`<div class="surv paper"><div class="ph"><img src="img/rozbitkowie/${id}.png" alt="${name}"></div>
+    box.appendChild(el(`<div class="surv paper"><div class="ph"><img src="img/rozbitkowie/${id}.webp" alt="${name}" width="51" height="113"></div>
       <h3>${name}</h3><div class="role">${bi(rEn,rPl)}</div><p class="item"><b>${bi(iEn,iPl)}</b>${bi(dEn,dPl)}</p></div>`));
   });
 }
@@ -782,11 +795,11 @@ renderBeasts(); renderSurvivors();
 
 // menu: smooth scroll with easing + highlight target
 const body=document.body, burger=document.getElementById("burger");
-function setMenu(open){body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",open);document.getElementById("drawer").setAttribute("aria-hidden",!open);}
+function setMenu(open){body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",open);const dr=document.getElementById("drawer");dr.setAttribute("aria-hidden",!open);dr.inert=!open;}
 burger.onclick=()=>setMenu(!body.classList.contains("menu-open"));
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function smoothTo(y){
-  if(reduce){scrollTo(0,y);return;}
+  // menu scroll is always animated (Windows "animations off" made it jump)
   const start=scrollY, d=y-start, t0=performance.now(), dur=Math.min(1100,Math.max(450,Math.abs(d)*.45));
   const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
   (function step(t){const k=Math.min(1,(t-t0)/dur);scrollTo(0,start+d*ease(k));if(k<1)requestAnimationFrame(step);})(t0);
