@@ -8,241 +8,696 @@
 <link rel="canonical" href="https://crashwoodgame.com/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Crashwood: Survive the Night">
-<meta property="og:description" content="Survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies.">
+<meta property="og:description" content="Survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies. Free on Android.">
 <meta property="og:image" content="https://crashwoodgame.com/img/og.jpg">
 <meta property="og:url" content="https://crashwoodgame.com/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14110d">
+<meta name="theme-color" content="#120f0b">
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"VideoGame","name":"Crashwood: Survive the Night","url":"https://crashwoodgame.com/","image":"https://crashwoodgame.com/img/og.jpg","gamePlatform":"Android","operatingSystem":"Android 7.0+","applicationCategory":"Game","genre":["Survival","Tower defense","Action"],"author":{"@type":"Person","name":"Kamil Pęcherski"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+</script>
 <style>
 :root{
-  --bg:#14110d;--bg2:#1d1913;--card:#251f17;--line:#3a3125;
-  --fg:#f2ebdd;--muted:#b9ad97;--acc:#f29a2e;--acc2:#ffc561;--green:#7fae4a;
+  --night:#0e0c09;--bg:#15110c;--bg2:#1c1710;--line:#3b2f20;
+  --fg:#f4ecdc;--muted:#bcae94;--paper:#e9dcb8;--ink:#3a2a18;
+  --acc:#f6a33a;--acc2:#ffcf6b;--green:#6aa33c;--red:#c4402f;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img,video{max-width:100%;display:block}
 a{color:var(--acc2)}
-.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
-.top{position:absolute;top:0;left:0;right:0;z-index:5}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-family:"Rubik Dirt",Rubik,sans-serif;font-size:1.3rem;letter-spacing:.04em}
-.brand img{width:36px;height:36px;border-radius:9px}
-.lang{display:flex;gap:4px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px}
-.lang button{all:unset;cursor:pointer;padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--muted)}
-.lang button[aria-pressed=true]{background:var(--acc);color:#1a1208}
-.hero{position:relative;min-height:min(80vh,620px);display:flex;align-items:flex-end;overflow:hidden;
-  background:#0c0a07 url(img/hero.webp) center top/cover no-repeat}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,7,.35) 0%,rgba(12,10,7,.15) 35%,rgba(20,17,13,.85) 75%,var(--bg) 100%)}
-.hero .wrap{position:relative;z-index:2;padding-bottom:56px;padding-top:120px;width:100%}
-.hero-row{display:flex;gap:22px;align-items:center}
-.hero-icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.6);flex:none}
-h1{font-family:"Rubik Dirt",Rubik,sans-serif;font-weight:400;font-size:clamp(2.6rem,9vw,5.2rem);line-height:.95;margin:0;letter-spacing:.03em;
-  background:linear-gradient(180deg,#ffd27a 0%,#f29a2e 55%,#c8641a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
-  filter:drop-shadow(0 4px 0 #4a2208) drop-shadow(0 8px 18px rgba(0,0,0,.7))}
-.tag{font-size:clamp(1.05rem,2.6vw,1.35rem);margin:14px 0 0;max-width:640px;color:#efe6d4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1.02rem;transition:transform .12s,filter .12s}
-.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
-.btn-main{background:linear-gradient(180deg,#ffb54a,#e7841e);color:#1a1208;box-shadow:0 4px 0 #8a4a10,0 10px 24px rgba(0,0,0,.45)}
-.btn-ghost{background:rgba(0,0,0,.5);color:var(--fg);border:1px solid rgba(255,255,255,.22)}
-.btn svg{width:20px;height:20px;flex:none}
-.note{font-size:.88rem;color:var(--muted);margin-top:12px}
-section{padding:64px 0}
-h2{font-family:"Rubik Dirt",Rubik,sans-serif;font-weight:400;font-size:clamp(1.7rem,4.5vw,2.4rem);letter-spacing:.02em;margin:0 0 8px;color:var(--acc2)}
-.lead{color:var(--muted);margin:0 0 28px;max-width:680px}
-.video{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5);aspect-ratio:16/9}
+html[lang=pl] .en,html[lang=en] .pl{display:none!important}
+.wrap{max-width:1140px;margin:0 auto;padding:0 16px}
+
+/* ---------- nav ---------- */
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .25s,box-shadow .25s}
+.nav.solid{background:rgba(14,12,9,.92);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--line)}
+.nav .wrap{display:flex;align-items:center;gap:18px;height:62px}
+.nav .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav .brand img{height:26px;width:auto}
+.nav .brand{transition:opacity .25s}.nav:not(.solid) .brand{opacity:0;pointer-events:none}
+.nav .links{display:flex;gap:4px;margin-left:auto}
+.nav .links a{color:var(--fg);text-decoration:none;font-weight:500;font-size:.93rem;padding:6px 10px;border-radius:8px;opacity:.85}
+.nav .links a:hover{opacity:1;background:rgba(255,255,255,.07)}
+.lang{display:flex;gap:2px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:3px 11px;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--acc);color:#1d1206}
+@media (max-width:900px){.nav .links{display:none}.lang{margin-left:auto}}
+
+/* ---------- wood button (game GUI texture) ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;cursor:pointer;
+  font-family:"Rubik Dirt",Rubik,sans-serif;font-size:1.25rem;letter-spacing:.03em;color:#fff;
+  padding:4px 16px 6px;border:solid transparent;border-width:14px 18px 20px;border-image:url(img/ui/btn_green.png) 40 46 52 fill / 14px 18px 20px stretch;
+  text-shadow:0 2px 0 rgba(0,0,0,.45);transition:transform .12s,filter .12s;min-height:72px}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn:active{transform:translateY(1px)}
+.btn.brown{border-image-source:url(img/ui/btn_brown.png)}
+.btn svg{width:22px;height:22px;flex:none}
+.btn .sub{display:block;font:500 .72rem Rubik,sans-serif;letter-spacing:0;opacity:.9;margin-top:-2px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--night)}
+.hero-bg{position:absolute;inset:-4%;background:url(img/hero_intro.webp) center 40%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
+.hero::after{content:"";position:absolute;inset:0;background:
+  radial-gradient(60% 45% at 50% 46%,rgba(10,8,6,.55) 0%,rgba(10,8,6,.2) 70%,rgba(10,8,6,.45) 100%),
+  linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,0) 25%,rgba(10,8,6,0) 55%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:3;text-align:center;padding-top:90px;padding-bottom:130px;width:100%}
+.hero .logo{width:min(760px,92%);height:auto;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7));animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.96)}to{opacity:1;transform:none}}
+.hero .sub-title{font-family:"Rubik Dirt",Rubik,sans-serif;color:var(--acc2);font-size:clamp(1.1rem,3vw,1.6rem);margin:6px 0 0;text-shadow:0 3px 12px rgba(0,0,0,.9);letter-spacing:.08em}
+.hero .tag{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:660px;margin:18px auto 0;text-shadow:0 2px 12px rgba(0,0,0,.95)}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
+.chip{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:500;backdrop-filter:blur(4px)}
+.walker{position:absolute;bottom:30px;left:0;z-index:4;width:72px;height:96px;background:url(img/rozbitkowie/gracz_walk.png) 0 0/576px 96px;
+  animation:walk .8s steps(8) infinite,cross 28s linear infinite;pointer-events:none}
+@keyframes walk{to{background-position:-576px 0}}
+@keyframes cross{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 40px))}}
+.embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px rgba(255,150,40,.7);opacity:0;animation:ember linear infinite}
+@keyframes ember{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-85vh)}}
+.scroll-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;color:var(--muted);font-size:.8rem;text-decoration:none;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+/* ---------- sections ---------- */
+section{padding:88px 0;position:relative}
+.kicker{display:inline-block;font-weight:800;font-size:.8rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+h2{font-family:"Rubik Dirt",Rubik,sans-serif;font-weight:400;font-size:clamp(2rem,5vw,3rem);line-height:1.05;margin:6px 0 12px;color:var(--fg);letter-spacing:.02em}
+h2 em{font-style:normal;color:var(--acc2)}
+.lead{color:var(--muted);max-width:700px;margin:0 0 36px;font-size:1.08rem}
+.center{text-align:center}.center .lead{margin-left:auto;margin-right:auto}
+.alt{background:var(--bg2)}
+.grain::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.paper{border:solid transparent;border-width:18px;border-image:url(img/ui/paper.png) 30 fill / 18px stretch;color:var(--ink);padding:6px 8px}
+
+/* story + trailer */
+.story{display:grid;grid-template-columns:1.35fr 1fr;gap:40px;align-items:center}
+.video{border-radius:14px;overflow:hidden;background:#000;aspect-ratio:16/9;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px var(--line);position:relative}
 .video video{width:100%;height:100%;object-fit:cover}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
-.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-.feat .ic{font-size:1.6rem;line-height:1}
-.feat h3{margin:10px 0 4px;font-size:1.08rem}
-.feat p{margin:0;color:var(--muted);font-size:.95rem}
-.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.shots button{all:unset;cursor:zoom-in;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:block;aspect-ratio:16/9;background:#000}
-.shots img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
-.shots button:hover img{transform:scale(1.03)}
-.shots button:focus-visible{outline:3px solid var(--acc)}
-.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.join{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
-.steps{margin:0;padding:0;list-style:none;counter-reset:s}
-.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
-.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#1a1208;font-weight:700;display:grid;place-items:center;font-size:.9rem}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
-.panel img{width:96px;height:96px;border-radius:22px;margin:0 auto 12px}
-.panel .btn{justify-content:center;width:100%}
-.soon{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:4px 12px}
-footer{padding:36px 0 48px;color:var(--muted);font-size:.92rem}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
-footer a{color:var(--muted)}
-.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+.note{transform:rotate(1.2deg)}
+.note h3{font-family:"Rubik Dirt",Rubik,sans-serif;font-weight:400;font-size:1.5rem;margin:0 0 6px;color:#5a3412}
+.note p{margin:0 0 10px;font-size:1rem}
+.note .sig{font-style:italic;color:#6b5332;font-size:.92rem;margin:0}
+.note .pin{width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7b6b,#a3271b);box-shadow:0 3px 4px rgba(0,0,0,.4);margin:-2px auto 8px}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.feat{position:relative;padding:26px 22px 22px;border-radius:16px;background:linear-gradient(180deg,#2a2116,#211a11);border:1px solid var(--line);overflow:hidden;transition:transform .2s,border-color .2s}
+.feat:hover{transform:translateY(-4px);border-color:#5a4529}
+.feat .ic{width:68px;height:68px;border:solid transparent;border-width:8px;border-image:url(img/ui/tile.png) 26 fill / 8px stretch;display:grid;place-items:center;margin-bottom:14px}
+.feat .ic img{width:40px;height:40px}
+.feat h3{margin:0 0 6px;font-size:1.15rem}
+.feat p{margin:0;color:var(--muted);font-size:.97rem}
+.feat .big{position:absolute;right:-6px;bottom:-14px;font-family:"Rubik Dirt",sans-serif;font-size:4.6rem;color:rgba(246,163,58,.08);line-height:1}
+
+/* night banner */
+.banner{position:relative;min-height:62vh;display:flex;align-items:center;overflow:hidden;padding:0}
+.banner .bg{position:absolute;inset:0;background:url(img/noc_horda.webp) right center/auto 100%;background-color:#0e0b07}
+.banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.95) 0%,rgba(14,11,8,.65) 45%,rgba(14,11,8,.05) 100%),linear-gradient(180deg,var(--bg2) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,var(--bg2) 100%)}
+.banner .wrap{position:relative;z-index:2;width:100%;padding-top:70px;padding-bottom:70px}
+.banner h2{font-size:clamp(2.2rem,6vw,4rem);max-width:600px}
+.banner p{max-width:520px;color:#e2d6be;font-size:1.1rem}
+.stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:26px}
+.stats div b{display:block;font-family:"Rubik Dirt",sans-serif;font-weight:400;font-size:2.4rem;color:var(--acc2);line-height:1}
+.stats div span{color:var(--muted);font-size:.9rem}
+
+/* bestiary */
+.tabs{display:flex;gap:8px;justify-content:center;margin:0 0 26px;flex-wrap:wrap}
+.tabs button{all:unset;cursor:pointer;font-weight:700;padding:9px 18px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:#1f1912}
+.tabs button[aria-selected=true]{background:var(--acc);color:#1d1206;border-color:var(--acc)}
+.beasts{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.beast{background:radial-gradient(120% 80% at 50% 30%,#2f3a22 0%,#1d2214 70%);border:1px solid #33402a;border-radius:16px;padding:14px 12px 14px;text-align:center;position:relative;overflow:hidden;transition:transform .2s;cursor:pointer;outline:none}
+.beast:hover,.beast:focus-visible{transform:translateY(-4px)}
+.beast .spr{height:150px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px;position:relative}
+.beast .spr::after{content:"";position:absolute;bottom:0;left:50%;width:60%;height:12px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:0}
+.beast .spr i{display:block;position:relative;z-index:1;background-repeat:no-repeat;animation:sheet .9s infinite;animation-play-state:paused}
+.beast:hover .spr i,.beast:focus-visible .spr i,.beast.play .spr i{animation-play-state:running}
+@keyframes sheet{to{background-position-x:var(--end)}}
+.beast h3{margin:0;font-size:1.02rem}
+.beast .wave{display:inline-block;font-size:.75rem;font-weight:700;color:#cfe3a8;background:rgba(106,163,60,.18);border-radius:999px;padding:1px 9px;margin:4px 0 6px}
+.beast p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.45}
+.beast.boss{background:radial-gradient(120% 80% at 50% 30%,#4a2418 0%,#221410 70%);border-color:#5a2c1f}
+.beast.boss .wave{background:rgba(196,64,47,.25);color:#ffb4a4}
+.beast.mystery .spr i{filter:brightness(0) drop-shadow(0 0 10px rgba(160,255,120,.55))}
+
+/* survivors */
+.survivors{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.surv{text-align:center}
+.survivors .surv:nth-child(odd){rotate:-1.2deg}.survivors .surv:nth-child(even){rotate:1deg}
+.surv .ph{height:132px;display:flex;align-items:flex-end;justify-content:center;background:radial-gradient(closest-side,rgba(120,90,40,.22),transparent);margin-bottom:4px}
+.surv .ph img{height:120px;width:auto;transition:transform .25s}
+.surv:hover .ph img{transform:translateY(-6px) scale(1.06)}
+.surv h3{font-family:"Rubik Dirt",sans-serif;font-weight:400;font-size:1.35rem;margin:0;color:#4a2c0e}
+.surv .role{font-size:.8rem;font-weight:800;color:#8a5a20;text-transform:uppercase;letter-spacing:.06em}
+.surv .item{font-size:.88rem;margin:8px 0 0;color:#4b3a22;line-height:1.4}
+.surv .item b{display:block;color:#2f2010}
+
+/* gallery */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.gallery button{all:unset;aspect-ratio:16/9;cursor:zoom-in;border-radius:12px;overflow:hidden;position:relative;background:#000;box-shadow:0 0 0 1px var(--line)}
+.gallery button:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.gallery button:last-child{grid-column:span 2;aspect-ratio:auto}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.gallery button:hover img{transform:scale(1.05)}
+.gallery button:focus-visible{outline:3px solid var(--acc)}
+.lb{position:fixed;inset:0;background:rgba(5,4,3,.94);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
 .lb.open{display:flex}
-.lb img{max-height:92vh;border-radius:10px}
-[data-lang-only]{display:none}
-@media (max-width:760px){
-  .hero{min-height:auto;background-position:62% center}
-  .hero .wrap{padding-top:96px;padding-bottom:36px}
-  .hero-icon{width:76px;height:76px;border-radius:18px}
-  .hero-row{gap:14px}
-  .shots{grid-template-columns:1fr}
-  .join{grid-template-columns:1fr}
-  section{padding:48px 0}
-  .btn{width:100%;justify-content:center}
+.lb img{max-height:88vh;max-width:min(1400px,100%);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.lb button{all:unset;cursor:pointer;position:absolute;top:50%;transform:translateY(-50%);width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.12);display:grid;place-items:center;font-size:1.6rem;color:#fff}
+.lb .prev{left:14px}.lb .next{right:14px}.lb .close{top:24px;right:14px;transform:none}
+
+/* modes */
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.mode{border-radius:16px;padding:22px 20px;background:linear-gradient(180deg,#261e14,#1b150e);border:1px solid var(--line)}
+.mode .ic{width:46px;height:46px;margin-bottom:10px}
+.mode h3{font-family:"Rubik Dirt",sans-serif;font-weight:400;font-size:1.35rem;margin:0 0 6px;color:var(--acc2)}
+.mode p{margin:0;color:var(--muted);font-size:.95rem}
+
+/* changelog */
+.log{position:relative;max-width:820px;margin:0 auto}
+.log::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--acc),#5a4529 40%,transparent)}
+.rel{position:relative;padding:0 0 26px 58px}
+.rel::before{content:"";position:absolute;left:10px;top:6px;width:21px;height:21px;border-radius:50%;background:#2b2116;border:3px solid var(--acc);box-shadow:0 0 0 5px var(--bg2)}
+.rel.latest::before{background:var(--acc);box-shadow:0 0 0 5px var(--bg2),0 0 18px 4px rgba(246,163,58,.55)}
+.rel header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.rel .v{font-family:"Rubik Dirt",sans-serif;font-size:1.5rem;color:var(--fg)}
+.rel time{color:var(--muted);font-size:.88rem}
+.rel .badge{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:#1d1206;border-radius:6px;padding:2px 8px}
+.rel h3{margin:2px 0 6px;font-size:1.08rem;color:var(--acc2)}
+.rel ul{margin:0;padding-left:20px;color:#d9ccb3}
+.rel li{margin:3px 0;font-size:.96rem}
+.log.collapsed .rel:nth-of-type(n+5){display:none}
+.more{display:flex;justify-content:center;margin-top:4px}
+.more button{all:unset;cursor:pointer;font-weight:700;color:var(--acc2);border:1px solid var(--line);border-radius:999px;padding:9px 20px;background:#221b12}
+
+/* join + faq */
+.join{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.steps{list-style:none;margin:0 0 22px;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:4px 0 16px 52px;color:#2f2010}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:#6a8f2f;color:#fff;font-family:"Rubik Dirt",sans-serif;font-size:1.2rem;display:grid;place-items:center;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.join .paper h3{font-family:"Rubik Dirt",sans-serif;font-weight:400;font-size:1.7rem;margin:0 0 14px;color:#4a2c0e}
+.join .paper .small{font-size:.86rem;color:#6b5332;margin:12px 0 0}
+details{border-bottom:1px solid var(--line);padding:14px 2px}
+details summary{cursor:pointer;font-weight:700;list-style:none;display:flex;justify-content:space-between;gap:12px}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--acc);font-size:1.4rem;line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:10px 0 2px;color:var(--muted)}
+
+/* footer */
+footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 40px;color:var(--muted);font-size:.93rem}
+.foot{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+.foot img.l{height:34px;width:auto;margin-bottom:12px}
+.foot h4{margin:0 0 10px;color:var(--fg);font-size:.95rem}
+.foot a{color:var(--muted);text-decoration:none;display:block;margin:4px 0}
+.foot a:hover{color:var(--acc2)}
+.copy{margin-top:30px;padding-top:18px;border-top:1px solid #241d14;font-size:.84rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .beasts{grid-template-columns:repeat(3,1fr)}
+  .modes{grid-template-columns:repeat(2,1fr)}
+  .features{grid-template-columns:repeat(2,1fr)}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.shots img{transition:none}}
+@media (max-width:760px){
+  section{padding:64px 0}
+  .story,.join,.foot{grid-template-columns:1fr}
+  .features{grid-template-columns:1fr}
+  .survivors{grid-template-columns:repeat(2,1fr);gap:12px}
+  .surv .item{font-size:.82rem}
+  .beasts{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}.gallery button:last-child{grid-column:span 2;aspect-ratio:16/9}
+  .modes{grid-template-columns:1fr}
+  .hero .ctas .btn{width:100%}
+  .hero-bg{background-position:66% 45%}
+  .banner{min-height:auto}
+  .banner::after{background:linear-gradient(180deg,var(--bg2) 0%,rgba(14,11,8,.78) 25%,rgba(14,11,8,.82) 75%,var(--bg2) 100%)}
+  .stats{gap:22px}
+  .lb button.prev,.lb button.next{top:auto;bottom:20px;transform:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .walker{display:none}
+}
 </style>
 </head>
 <body>
 
-<header class="top"><div class="wrap">
-  <a class="brand" href="/"><img src="img/ikona.png" alt="" width="36" height="36">Crashwood</a>
+<nav class="nav" id="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="Crashwood"><img src="img/logo.png" alt="Crashwood" width="174" height="26"></a>
+  <div class="links">
+    <a href="#story"><span class="en">Story</span><span class="pl">Fabuła</span></a>
+    <a href="#features"><span class="en">Features</span><span class="pl">Gra</span></a>
+    <a href="#bestiary"><span class="en">Bestiary</span><span class="pl">Bestiariusz</span></a>
+    <a href="#survivors"><span class="en">Survivors</span><span class="pl">Rozbitkowie</span></a>
+    <a href="#gallery"><span class="en">Gallery</span><span class="pl">Galeria</span></a>
+    <a href="#updates"><span class="en">Updates</span><span class="pl">Aktualizacje</span></a>
+    <a href="#join"><span class="en">Beta</span><span class="pl">Testy</span></a>
+  </div>
   <div class="lang" role="group" aria-label="Language">
     <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
     <button type="button" data-set-lang="pl" aria-pressed="false">PL</button>
   </div>
-</div></header>
+</div></nav>
 
-<section class="hero" aria-label="Crashwood">
+<!-- HERO -->
+<header class="hero" id="top">
+  <div class="hero-bg" role="img" aria-label="Plane crashing over a forest at dusk"></div>
+  <div class="embers" id="embers" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="hero-row">
-      <img class="hero-icon" src="img/ikona.png" alt="Crashwood icon" width="112" height="112">
-      <h1>Crashwood</h1>
-    </div>
-    <p class="tag" data-i18n="tag">Your plane went down in the middle of a dark forest. Pitch your tent, find other survivors and hold off 100 waves of zombies.</p>
-    <div class="cta">
-      <a class="btn btn-main" data-join href="#join">
+    <h1 style="margin:0"><img class="logo" src="img/logo.png" alt="Crashwood" width="1100" height="164"></h1>
+    <p class="sub-title"><span class="en">SURVIVE THE NIGHT</span><span class="pl">PRZETRWAJ NOC</span></p>
+    <p class="tag">
+      <span class="en">Your plane went down over a dark forest. Pitch your tent, find the other survivors and hold your camp against 100 waves of the undead.</span>
+      <span class="pl">Twój samolot spadł nad ciemnym lasem. Rozbij namiot, odnajdź innych rozbitków i obroń obóz przed 100 falami nieumarłych.</span>
+    </p>
+    <div class="ctas">
+      <a class="btn" data-join href="#join">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.4.3-.6.8-.6 1.4v17.6c0 .6.2 1.1.6 1.4l9.9-10.2L3.6 1.8zm11.3 8.8L5.4 1.1l11.7 6.8-2.2 2.7zm0 2.8 2.2 2.7-11.7 6.8 9.5-9.5zm6.4-3.1c.9.5.9 1.9 0 2.4l-2.6 1.5-2.5-2.7 2.5-2.7 2.6 1.5z"/></svg>
-        <span data-i18n="cta">Join the beta on Android</span>
+        <span><span class="en">Join the beta</span><span class="pl">Dołącz do testów</span><span class="sub">Android · Google Play</span></span>
       </a>
-      <a class="btn btn-ghost" href="#trailer">
+      <a class="btn brown" href="#story">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-        <span data-i18n="watch">Watch the trailer</span>
+        <span class="en">Watch trailer</span><span class="pl">Zwiastun</span>
       </a>
     </div>
-    <p class="note" data-i18n="note">Free · Android 7.0+ · no account, no data collection</p>
+    <div class="chips">
+      <span class="chip"><span class="en">Free to play</span><span class="pl">Za darmo</span></span>
+      <span class="chip"><span class="en">Plays offline</span><span class="pl">Działa offline</span></span>
+      <span class="chip"><span class="en">2-player Wi-Fi co-op</span><span class="pl">Kooperacja przez Wi-Fi</span></span>
+      <span class="chip"><span class="en">6 languages</span><span class="pl">6 języków</span></span>
+    </div>
   </div>
-</section>
+  <div class="walker" aria-hidden="true"></div>
+  <a class="scroll-hint" href="#story" aria-label="Scroll">▼</a>
+</header>
 
-<section id="trailer">
-  <div class="wrap">
-    <h2 data-i18n="trailerH">Trailer</h2>
-    <p class="lead" data-i18n="trailerP">From the crash to the first night in the forest, in 30 seconds.</p>
-    <div class="video">
-      <video controls preload="metadata" playsinline poster="img/zwiastun.jpg">
-        <source src="zwiastun.mp4" type="video/mp4">
-      </video>
+<!-- STORY + TRAILER -->
+<section id="story" class="grain">
+  <div class="wrap story">
+    <div class="rv">
+      <span class="kicker"><span class="en">The trailer</span><span class="pl">Zwiastun</span></span>
+      <h2><span class="en">One parachute. <em>One tent.</em> A forest full of the dead.</span><span class="pl">Jeden spadochron. <em>Jeden namiot.</em> Las pełen umarłych.</span></h2>
+      <div class="video">
+        <video controls preload="metadata" playsinline poster="img/zwiastun.jpg">
+          <source src="zwiastun.mp4" type="video/mp4">
+        </video>
+      </div>
+    </div>
+    <div class="rv">
+      <div class="paper note">
+        <div class="pin"></div>
+        <h3><span class="en">Journal, day 1</span><span class="pl">Dziennik, dzień 1</span></h3>
+        <p class="en">The engines caught fire somewhere over the mountains. I jumped. The plane didn't make it.</p>
+        <p class="pl">Silniki zapaliły się gdzieś nad górami. Skoczyłem. Samolot nie dał rady.</p>
+        <p class="en">All I have is a backpack: a tent, a pistol, a flashlight. Supply crates from the cargo hold are scattered all over the woods. And something is moving between the trees.</p>
+        <p class="pl">Mam tylko plecak: namiot, pistolet i latarkę. Skrzynie z ładowni leżą rozrzucone po całym lesie. A między drzewami coś się rusza.</p>
+        <p class="en">If anyone else from the crew survived, I have to find them before nightfall.</p>
+        <p class="pl">Jeśli ktoś jeszcze z załogi przeżył, muszę go znaleźć przed zmrokiem.</p>
+        <p class="sig">— <span class="en">unknown soldier</span><span class="pl">nieznany żołnierz</span></p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
+<!-- FEATURES -->
+<section id="features" class="alt">
   <div class="wrap">
-    <h2 data-i18n="featH">What awaits you</h2>
-    <p class="lead" data-i18n="featP">A wave-defense survival game with a hand-drawn look, made for phones.</p>
+    <div class="center rv">
+      <span class="kicker"><span class="en">The game</span><span class="pl">Gra</span></span>
+      <h2><span class="en">Scavenge by day. <em>Fight by night.</em></span><span class="pl">Za dnia zbieraj. <em>Nocą walcz.</em></span></h2>
+      <p class="lead"><span class="en">Between waves you have a few precious minutes to roam the forest. Then the horde comes, and everything you built has to hold.</span><span class="pl">Między falami masz kilka cennych minut na wyprawę do lasu. Potem nadchodzi horda i wszystko, co zbudowałeś, musi wytrzymać.</span></p>
+    </div>
     <div class="features">
-      <div class="feat"><div class="ic">🧟</div><h3 data-i18n="f1h">100 waves of the undead</h3><p data-i18n="f1p">Runners, tanks, spitters, crows and the Butcher every 10 waves. Every night gets harder.</p></div>
-      <div class="feat"><div class="ic">⛺</div><h3 data-i18n="f2h">Build your camp</h3><p data-i18n="f2p">Upgrade the tent and its workstations, put up barricades, moats, palisades and turrets.</p></div>
-      <div class="feat"><div class="ic">🌲</div><h3 data-i18n="f3h">A new forest every game</h3><p data-i18n="f3p">Random maps with rivers, lakes and caves. Chop trees, hunt and fish between waves.</p></div>
-      <div class="feat"><div class="ic">🧭</div><h3 data-i18n="f4h">Find the survivors</h3><p data-i18n="f4p">Crash survivors are hiding in the forest. Help them and they join your camp with their skills.</p></div>
-      <div class="feat"><div class="ic">🌙</div><h3 data-i18n="f5h">Day, night and storms</h3><p data-i18n="f5p">Truly dark nights, rain, fog and lightning that can set the forest on fire.</p></div>
-      <div class="feat"><div class="ic">🔦</div><h3 data-i18n="f6h">Weapons and skills</h3><p data-i18n="f6p">Axe, pistol, shotgun, crossbow, flamethrower and mines, plus a skill tree and loyal dogs.</p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/skull.png" alt=""></div><h3><span class="en">100 waves of the undead</span><span class="pl">100 fal nieumarłych</span></h3><p><span class="en">Runners, tanks, spitters, exploders and armored zombies, plus a boss every 10 waves. Every night is harder than the last.</span><span class="pl">Biegacze, czołgi, plujący, wybuchający i opancerzeni, a co 10 fal boss. Każda noc jest trudniejsza od poprzedniej.</span></p><span class="big">100</span></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/tent.png" alt=""></div><h3><span class="en">Build and upgrade your camp</span><span class="pl">Buduj i ulepszaj obóz</span></h3><p><span class="en">Grow the tent from a sleeping spot into a base with workbenches, a kitchen and an armory. Add barricades, moats, palisades, towers and turrets.</span><span class="pl">Rozbuduj namiot od miejsca do spania do bazy z warsztatem, kuchnią i zbrojownią. Dokładaj barykady, fosy, palisady, wieże i działka.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/crossbow.png" alt=""></div><h3><span class="en">An arsenal to earn</span><span class="pl">Arsenał do zdobycia</span></h3><p><span class="en">Axe, pistol, rifle, shotgun, bow, crossbow, flamethrower, mines and grenades. Upgrade power, sights, triggers and magazines.</span><span class="pl">Siekiera, pistolet, karabin, strzelba, łuk, kusza, miotacz ognia, miny i granaty. Ulepszaj moc, celownik, spust i magazynek.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/storm.png" alt=""></div><h3><span class="en">Day, night and weather</span><span class="pl">Dzień, noc i pogoda</span></h3><p><span class="en">A full day cycle every six waves. Nights are pitch black, fog hides the horde, rain weakens fires and lightning can set the forest ablaze.</span><span class="pl">Pełna doba co sześć fal. Noce są czarne jak smoła, mgła ukrywa hordę, deszcz osłabia ogniska, a pioruny potrafią podpalić las.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/journal.png" alt=""></div><h3><span class="en">A new forest every run</span><span class="pl">Nowy las w każdej grze</span></h3><p><span class="en">Randomly generated maps with rivers, lakes and multi-room caves full of bats, spiders, traps and story notes about what really happened.</span><span class="pl">Losowe mapy z rzekami, jeziorami i wielokomorowymi jaskiniami pełnymi nietoperzy, pająków, pułapek i notatek o tym, co tu się naprawdę stało.</span></p></div>
+      <div class="feat rv"><div class="ic"><img src="img/ikony/paw.png" alt=""></div><h3><span class="en">Survive, not just shoot</span><span class="pl">Przetrwanie, nie tylko strzelanie</span></h3><p><span class="en">Chop trees, hunt, fish and cook at the campfire. Keep your hunger in check, tame loyal dogs and spend skill points in three branches.</span><span class="pl">Ścinaj drzewa, poluj, łów ryby i piecz przy ognisku. Pilnuj głodu, oswajaj wierne psy i rozdawaj punkty w trzech gałęziach umiejętności.</span></p></div>
     </div>
   </div>
 </section>
 
-<section id="screens">
+<!-- NIGHT BANNER -->
+<section class="banner">
+  <div class="bg"></div>
+  <div class="wrap rv">
+    <span class="kicker"><span class="en">When the sun goes down</span><span class="pl">Kiedy zajdzie słońce</span></span>
+    <h2><span class="en">Nights here are <em>truly dark.</em></span><span class="pl">Noce są tu <em>naprawdę ciemne.</em></span></h2>
+    <p><span class="en">Your flashlight and the campfire are all that stand between you and the horde. Turn the light off to sneak, or keep it on and see them coming.</span><span class="pl">Tylko latarka i ognisko dzielą cię od hordy. Zgaś światło, żeby się skradać, albo zostaw je włączone i patrz, jak nadchodzą.</span></p>
+    <div class="stats">
+      <div><b>100</b><span><span class="en">waves</span><span class="pl">fal</span></span></div>
+      <div><b>15</b><span><span class="en">enemies and bosses</span><span class="pl">wrogów i bossów</span></span></div>
+      <div><b>9</b><span><span class="en">weapons</span><span class="pl">broni</span></span></div>
+      <div><b>8</b><span><span class="en">survivors to find</span><span class="pl">rozbitków do odnalezienia</span></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- BESTIARY -->
+<section id="bestiary" class="alt">
   <div class="wrap">
-    <h2 data-i18n="shotsH">Screenshots</h2>
-    <p class="lead" data-i18n="shotsP">Straight from the current version of the game.</p>
-    <div class="shots" id="shots"></div>
+    <div class="center rv">
+      <span class="kicker"><span class="en">Bestiary</span><span class="pl">Bestiariusz</span></span>
+      <h2><span class="en">Know what's <em>coming for you</em></span><span class="pl">Poznaj tych, <em>którzy po ciebie idą</em></span></h2>
+      <p class="lead"><span class="en">Hover or tap a card to see them move. New kinds join the horde as the waves go on.</span><span class="pl">Najedź albo dotknij karty, żeby zobaczyć ich w ruchu. Z każdą falą do hordy dołączają nowi.</span></p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button type="button" role="tab" aria-selected="true" data-tab="horde"><span class="en">The horde</span><span class="pl">Horda</span></button>
+      <button type="button" role="tab" aria-selected="false" data-tab="boss"><span class="en">Bosses</span><span class="pl">Bossowie</span></button>
+    </div>
+    <div class="beasts" id="beasts"></div>
   </div>
 </section>
 
-<section id="join" class="alt">
-  <div class="wrap join">
-    <div>
-      <h2 data-i18n="joinH">Join the beta test</h2>
-      <p class="lead" data-i18n="joinP">Crashwood is in closed testing on Google Play. Testers play first and help shape the game.</p>
-      <ol class="steps">
-        <li data-i18n="s1">Tap the button and join the test with the Google account you use on your Android phone.</li>
-        <li data-i18n="s2">Install Crashwood from Google Play, it is free.</li>
-        <li data-i18n="s3">Play, keep the game installed for 14 days and tell us what you think.</li>
-      </ol>
+<!-- SURVIVORS -->
+<section id="survivors" class="grain">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><span class="en">You are not alone</span><span class="pl">Nie jesteś sam</span></span>
+      <h2><span class="en">Find the <em>survivors</em></span><span class="pl">Odnajdź <em>rozbitków</em></span></h2>
+      <p class="lead"><span class="en">Eight crew members are hiding in the forest. Help them with their quests and they join your camp, take on jobs and bring their own unique gear.</span><span class="pl">W lesie ukrywa się ośmioro członków załogi. Pomóż im w zadaniach, a dołączą do obozu, wezmą się do pracy i przyniosą swój wyjątkowy sprzęt.</span></p>
     </div>
-    <div class="panel">
-      <img src="img/ikona.png" alt="" width="96" height="96">
-      <a class="btn btn-main" data-join href="#join"><span data-i18n="cta2">Join the test</span></a>
-      <div class="soon" data-i18n="soon">Public release on Google Play: coming soon</div>
+    <div class="survivors" id="survivors-grid"></div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="alt">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><span class="en">Screenshots</span><span class="pl">Zrzuty ekranu</span></span>
+      <h2><span class="en">Straight from the <em>game</em></span><span class="pl">Prosto z <em>gry</em></span></h2>
+    </div>
+    <div class="gallery rv" id="gallery-grid"></div>
+  </div>
+</section>
+
+<!-- MODES -->
+<section id="modes">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><span class="en">Ways to play</span><span class="pl">Tryby gry</span></span>
+      <h2><span class="en">How long can <em>you</em> last?</span><span class="pl">Ile <em>wytrzymasz?</em></span></h2>
+    </div>
+    <div class="modes">
+      <div class="mode rv"><img class="ic" src="img/ikony/tent.png" alt=""><h3><span class="en">Expeditions</span><span class="pl">Wyprawy</span></h3><p><span class="en">Runs of 12 waves. Bring dog tags home and grow a permanent camp between expeditions.</span><span class="pl">Wyprawy po 12 fal. Przynoś nieśmiertelniki i rozbudowuj stały obóz między wyprawami.</span></p></div>
+      <div class="mode rv"><img class="ic" src="img/ikony/skull.png" alt=""><h3>Hardcore</h3><p><span class="en">One life, no second chances. The full 100 waves for those who like it brutal.</span><span class="pl">Jedno życie, bez drugiej szansy. Pełne 100 fal dla tych, którzy lubią brutalnie.</span></p></div>
+      <div class="mode rv"><img class="ic" src="img/ikony/trophy.png" alt=""><h3><span class="en">Endless + NG+</span><span class="pl">Bez końca + NG+</span></h3><p><span class="en">Beat the story and keep going: endless waves, mutations after wave 50 and New Game+.</span><span class="pl">Ukończ fabułę i graj dalej: fale bez końca, mutacje po 50. fali i Nowa Gra+.</span></p></div>
+      <div class="mode rv"><img class="ic" src="img/ikony/wifi.png" alt=""><h3><span class="en">Co-op</span><span class="pl">Kooperacja</span></h3><p><span class="en">Two phones, one Wi-Fi. Each player has their own tent, the horde is shared.</span><span class="pl">Dwa telefony, jedno Wi-Fi. Każdy ma swój namiot, horda jest wspólna.</span></p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CHANGELOG -->
+<section id="updates" class="alt">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><span class="en">Patch notes</span><span class="pl">Dziennik zmian</span></span>
+      <h2><span class="en">What's <em>new</em></span><span class="pl">Co <em>nowego</em></span></h2>
+      <p class="lead"><span class="en">Crashwood is in active development. Here is what changed recently.</span><span class="pl">Crashwood jest ciągle rozwijany. Oto co ostatnio się zmieniło.</span></p>
+    </div>
+    <div class="log collapsed" id="log">
+      <article class="rel latest">
+        <header><span class="v">0.57</span><time datetime="2026-12-02"><span class="en">Dec 2, 2026</span><span class="pl">2 grudnia 2026</span></time><span class="badge">Beta</span></header>
+        <h3><span class="en">Smooth on budget phones</span><span class="pl">Płynnie na tanich telefonach</span></h3>
+        <ul>
+          <li><span class="en">New MINIMAL graphics mode for older and cheaper phones.</span><span class="pl">Nowy tryb grafiki MINIMALNA dla starszych i tańszych telefonów.</span></li>
+          <li><span class="en">Smarter AUTO quality that picks the best settings for your device.</span><span class="pl">Mądrzejszy tryb AUTO, który sam dobiera ustawienia do telefonu.</span></li>
+          <li><span class="en">Much faster terrain drawing, up to twice the frame rate on some phones.</span><span class="pl">Znacznie szybsze rysowanie terenu, na niektórych telefonach nawet dwa razy więcej klatek.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.56</span><time datetime="2026-11-30"><span class="en">Nov 30, 2026</span><span class="pl">30 listopada 2026</span></time></header>
+        <h3><span class="en">New menu and character creator</span><span class="pl">Nowe menu i kreator postaci</span></h3>
+        <ul>
+          <li><span class="en">A cleaner main menu with one big Continue / Play button.</span><span class="pl">Prostsze menu główne z jednym dużym przyciskiem Kontynuuj / Graj.</span></li>
+          <li><span class="en">Character creator with tabs and picture tiles for every option.</span><span class="pl">Kreator postaci z zakładkami i kafelkami z podglądem każdej opcji.</span></li>
+          <li><span class="en">Credits screen.</span><span class="pl">Ekran twórców.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.55</span><time datetime="2026-11-12"><span class="en">Nov 12, 2026</span><span class="pl">12 listopada 2026</span></time></header>
+        <h3>New Game+</h3>
+        <ul>
+          <li><span class="en">Beat the game and start again with tougher waves.</span><span class="pl">Po ukończeniu gry zacznij od nowa z trudniejszymi falami.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.53 – 0.54</span><time datetime="2026-11-12"><span class="en">Nov 12, 2026</span><span class="pl">12 listopada 2026</span></time></header>
+        <h3><span class="en">Expeditions and a permanent camp</span><span class="pl">Wyprawy i stały obóz</span></h3>
+        <ul>
+          <li><span class="en">Expeditions of 12 waves. Dog tags you bring back unlock permanent camp upgrades.</span><span class="pl">Wyprawy po 12 fal. Przyniesione nieśmiertelniki odblokowują stałe ulepszenia obozu.</span></li>
+          <li><span class="en">Hardcore mode: the full 100 waves on one life.</span><span class="pl">Tryb Hardcore: pełne 100 fal na jednym życiu.</span></li>
+          <li><span class="en">Game messages always stay on top and never overlap.</span><span class="pl">Komunikaty zawsze są na wierzchu i nie nachodzą na siebie.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.49 – 0.52</span><time datetime="2026-11-12"><span class="en">Nov 12, 2026</span><span class="pl">12 listopada 2026</span></time></header>
+        <h3><span class="en">Combat feel and controls</span><span class="pl">Walka i sterowanie</span></h3>
+        <ul>
+          <li><span class="en">Punchier combat: hit flashes, screen shake, knockback and juicier explosions.</span><span class="pl">Mocniejsza walka: błyski trafień, wstrząsy ekranu, odrzut i efektowniejsze wybuchy.</span></li>
+          <li><span class="en">Reworked touch controls and aiming.</span><span class="pl">Przerobione sterowanie dotykiem i celowanie.</span></li>
+          <li><span class="en">A shorter, friendlier first game.</span><span class="pl">Krótszy i przyjaźniejszy start pierwszej gry.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.48</span><time datetime="2026-11-12"><span class="en">Nov 12, 2026</span><span class="pl">12 listopada 2026</span></time></header>
+        <h3><span class="en">Caves and the secret lab</span><span class="pl">Jaskinie i tajne laboratorium</span></h3>
+        <ul>
+          <li><span class="en">Bigger, random multi-room caves with bats, spiders and traps.</span><span class="pl">Większe, losowe jaskinie z wieloma komorami, nietoperzami, pająkami i pułapkami.</span></li>
+          <li><span class="en">11 story notes to find and a journal to read them in.</span><span class="pl">11 notatek fabularnych do znalezienia i dziennik do ich czytania.</span></li>
+          <li><span class="en">A hidden lab with Patient Zero. Beat him to call the rescue helicopter.</span><span class="pl">Ukryte laboratorium z Pacjentem Zero. Pokonaj go, żeby wezwać helikopter.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.47</span><time datetime="2026-11-12"><span class="en">Nov 12, 2026</span><span class="pl">12 listopada 2026</span></time></header>
+        <h3><span class="en">Hand-drawn interface</span><span class="pl">Ręcznie rysowany interfejs</span></h3>
+        <ul>
+          <li><span class="en">The whole interface redrawn in wood and paper, with a font that is easy to read on a phone.</span><span class="pl">Cały interfejs przerysowany w stylu drewna i papieru, z czcionką czytelną na telefonie.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.45 – 0.46</span><time datetime="2026-11-11"><span class="en">Nov 11, 2026</span><span class="pl">11 listopada 2026</span></time></header>
+        <h3><span class="en">A living world and camp</span><span class="pl">Żywy świat i obóz</span></h3>
+        <ul>
+          <li><span class="en">Refreshed world: HD grass, a camp clearing, forest details, lakes and mud.</span><span class="pl">Odświeżony świat: trawa HD, polana obozu, detale lasu, jeziora i błoto.</span></li>
+          <li><span class="en">Survivors live in the camp and take jobs as builders, hunters or fishers.</span><span class="pl">Rozbitkowie żyją w obozie i pracują jako budowniczy, myśliwi albo rybacy.</span></li>
+          <li><span class="en">Wounded allies in the forest who need your help.</span><span class="pl">Ranni towarzysze w lesie, którym trzeba pomóc.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.39 – 0.44</span><time datetime="2026-11-10"><span class="en">Nov 10–11, 2026</span><span class="pl">10–11 listopada 2026</span></time></header>
+        <h3><span class="en">New art style</span><span class="pl">Nowy styl grafiki</span></h3>
+        <ul>
+          <li><span class="en">New soldier with smooth walking animation and a cinematic crash intro.</span><span class="pl">Nowy żołnierz z płynną animacją chodu i filmowe intro katastrofy.</span></li>
+          <li><span class="en">Every enemy redrawn, with attack and death animations.</span><span class="pl">Wszyscy wrogowie przerysowani, z animacjami ataku i śmierci.</span></li>
+          <li><span class="en">A tent interior that grows with each tent level, plus a trophy wall with boss bonuses.</span><span class="pl">Wnętrze namiotu rośnie z poziomem namiotu, do tego ściana trofeów z bonusami za bossów.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.38</span><time datetime="2026-11-08"><span class="en">Nov 8, 2026</span><span class="pl">8 listopada 2026</span></time></header>
+        <h3><span class="en">Special waves and the Chief</span><span class="pl">Fale specjalne i Herszt</span></h3>
+        <ul>
+          <li><span class="en">The Chief mini-boss every 5 waves and special waves with twists.</span><span class="pl">Mini-boss Herszt co 5 fal i fale specjalne z niespodziankami.</span></li>
+          <li><span class="en">Palisades, gates, watchtowers and fire baskets.</span><span class="pl">Palisady, bramy, wieże strażnicze i kosze ogniowe.</span></li>
+          <li><span class="en">Ukrainian language.</span><span class="pl">Język ukraiński.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.36</span><time datetime="2026-11-03"><span class="en">Nov 3, 2026</span><span class="pl">3 listopada 2026</span></time></header>
+        <h3><span class="en">New weapons and a wolf pack</span><span class="pl">Nowe bronie i wataha</span></h3>
+        <ul>
+          <li><span class="en">Crossbow, flamethrower and mines.</span><span class="pl">Kusza, miotacz ognia i miny.</span></li>
+          <li><span class="en">The Alpha Wolf and a swamp boss cave.</span><span class="pl">Wilk alfa i jaskinia z bagiennym bossem.</span></li>
+          <li><span class="en">Orchestral music and forest ambience.</span><span class="pl">Muzyka orkiestrowa i odgłosy lasu.</span></li>
+        </ul>
+      </article>
+    </div>
+    <div class="more"><button type="button" id="more"><span class="en">Show older updates</span><span class="pl">Pokaż starsze aktualizacje</span></button></div>
+  </div>
+</section>
+
+<!-- JOIN + FAQ -->
+<section id="join" class="grain">
+  <div class="wrap join">
+    <div class="rv">
+      <span class="kicker"><span class="en">Closed beta</span><span class="pl">Testy zamknięte</span></span>
+      <h2><span class="en">Play it <em>before everyone else</em></span><span class="pl">Zagraj <em>przed wszystkimi</em></span></h2>
+      <div class="paper">
+        <h3><span class="en">How to join</span><span class="pl">Jak dołączyć</span></h3>
+        <ol class="steps">
+          <li><span class="en">Tap the button and join the test with the Google account you use on your Android phone.</span><span class="pl">Kliknij przycisk i dołącz do testu kontem Google, którego używasz na telefonie z Androidem.</span></li>
+          <li><span class="en">Install Crashwood from Google Play. It's free.</span><span class="pl">Zainstaluj Crashwood z Google Play. Za darmo.</span></li>
+          <li><span class="en">Play, keep it installed for 14 days and tell us what you think.</span><span class="pl">Graj, nie odinstalowuj przez 14 dni i napisz, co myślisz.</span></li>
+        </ol>
+        <a class="btn" data-join href="#join"><span class="en">Join the beta</span><span class="pl">Dołącz do testów</span></a>
+        <p class="small"><span class="en">Public release on Google Play: coming soon.</span><span class="pl">Premiera w Google Play: wkrótce.</span></p>
+      </div>
+    </div>
+    <div class="rv">
+      <span class="kicker">FAQ</span>
+      <h2><span class="en">Questions</span><span class="pl">Pytania</span></h2>
+      <details open><summary><span class="en">Is Crashwood free?</span><span class="pl">Czy Crashwood jest darmowy?</span></summary><p><span class="en">Yes. The game is free to download and play.</span><span class="pl">Tak. Grę można pobrać i grać za darmo.</span></p></details>
+      <details><summary><span class="en">Which phones does it run on?</span><span class="pl">Na jakich telefonach działa?</span></summary><p><span class="en">Android 7.0 or newer. Graphics modes from MINIMAL to HIGH let it run smoothly on budget phones as well as flagships.</span><span class="pl">Android 7.0 lub nowszy. Tryby grafiki od MINIMALNEJ do WYSOKIEJ pozwalają grać płynnie zarówno na tanich telefonach, jak i na flagowcach.</span></p></details>
+      <details><summary><span class="en">Do I need internet?</span><span class="pl">Czy potrzebuję internetu?</span></summary><p><span class="en">No. Crashwood plays fully offline. Co-op only needs both phones on the same Wi-Fi.</span><span class="pl">Nie. Crashwood działa w pełni offline. Do kooperacji wystarczy, że oba telefony są w tej samej sieci Wi-Fi.</span></p></details>
+      <details><summary><span class="en">Is there an iPhone version?</span><span class="pl">Czy będzie wersja na iPhone'a?</span></summary><p><span class="en">Not yet. Android comes first.</span><span class="pl">Jeszcze nie. Najpierw Android.</span></p></details>
+      <details><summary><span class="en">What languages are supported?</span><span class="pl">Jakie są języki?</span></summary><p><span class="en">English, Polish, German, Spanish, Brazilian Portuguese and Ukrainian.</span><span class="pl">Angielski, polski, niemiecki, hiszpański, brazylijski portugalski i ukraiński.</span></p></details>
+      <details><summary><span class="en">Does the game collect my data?</span><span class="pl">Czy gra zbiera moje dane?</span></summary><p><span class="en">No. No account, no tracking. See the <a href="/privacy/">privacy policy</a>.</span><span class="pl">Nie. Bez konta i bez śledzenia. Zobacz <a href="/privacy/">politykę prywatności</a>.</span></p></details>
+      <details><summary><span class="en">I found a bug or have an idea</span><span class="pl">Znalazłem błąd albo mam pomysł</span></summary><p><span class="en">Great! Write to <a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>. The COPY LOGS button in the game settings helps us fix bugs faster.</span><span class="pl">Super! Napisz na <a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>. Przycisk KOPIUJ LOGI w ustawieniach gry pomaga szybciej naprawiać błędy.</span></p></details>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Kamil Pęcherski</span>
-    <span><a href="/privacy/" data-i18n="privacy">Privacy Policy</a> · <a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a></span>
+    <div class="foot">
+      <div>
+        <img class="l" src="img/logo.png" alt="Crashwood" width="228" height="34">
+        <p style="margin:0;max-width:340px"><span class="en">An indie survival game made in Poland by Kamil Pęcherski and Maksymilian P.</span><span class="pl">Niezależna gra survivalowa tworzona w Polsce przez Kamila Pęcherskiego i Maksymiliana P.</span></p>
+      </div>
+      <div>
+        <h4><span class="en">Game</span><span class="pl">Gra</span></h4>
+        <a href="#updates"><span class="en">Patch notes</span><span class="pl">Dziennik zmian</span></a>
+        <a href="#join"><span class="en">Join the beta</span><span class="pl">Dołącz do testów</span></a>
+        <a href="/privacy/"><span class="en">Privacy policy</span><span class="pl">Polityka prywatności</span></a>
+      </div>
+      <div>
+        <h4><span class="en">Press &amp; contact</span><span class="pl">Prasa i kontakt</span></h4>
+        <a href="crashwood-presskit.zip" download><span class="en">Press kit (logo, icon, screenshots)</span><span class="pl">Press kit (logo, ikona, zrzuty)</span></a>
+        <a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>
+      </div>
+    </div>
+    <div class="copy"><span>© 2026 Kamil Pęcherski</span><span><span class="en">Google Play is a trademark of Google LLC.</span><span class="pl">Google Play jest znakiem towarowym Google LLC.</span></span></div>
   </div>
 </footer>
 
-<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""></div>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <button class="close" type="button" aria-label="Close">✕</button>
+  <button class="prev" type="button" aria-label="Previous">‹</button>
+  <img alt="">
+  <button class="next" type="button" aria-label="Next">›</button>
+</div>
 
 <script>
 // Link do testu zamkniętego Google Play. Gdy będzie gotowy, wstaw go tutaj.
 const JOIN_URL = "mailto:contact@crashwoodgame.com?subject=Crashwood%20beta%20tester";
 
 const SHOTS = ["01_horda","02_boss","03_bronie","04_rozbitkowie","05_namiot","06_noc","07_burza","08_mapa"];
-const T = {
-  pl:{
-    tag:"Twój samolot rozbił się w środku ciemnego lasu. Rozbij namiot, odnajdź innych rozbitków i odeprzyj 100 fal zombie.",
-    cta:"Dołącz do testów na Androidzie", watch:"Obejrzyj zwiastun",
-    note:"Za darmo · Android 7.0+ · bez konta i bez zbierania danych",
-    trailerH:"Zwiastun", trailerP:"Od katastrofy do pierwszej nocy w lesie, w 30 sekund.",
-    featH:"Co Cię czeka", featP:"Survival z obroną przed falami, w ręcznie rysowanym stylu, zrobiony z myślą o telefonach.",
-    f1h:"100 fal nieumarłych", f1p:"Biegacze, czołgi, plujące, wrony i Rzeźnik co 10 fal. Każda noc jest trudniejsza.",
-    f2h:"Zbuduj obóz", f2p:"Ulepszaj namiot i stanowiska, stawiaj barykady, fosy, palisady i działka.",
-    f3h:"Nowy las w każdej grze", f3p:"Losowe mapy z rzekami, jeziorami i jaskiniami. Między falami ścinaj drzewa, poluj i łów ryby.",
-    f4h:"Odnajdź rozbitków", f4p:"W lesie ukrywają się ocaleni z katastrofy. Pomóż im, a dołączą do obozu ze swoimi umiejętnościami.",
-    f5h:"Dzień, noc i burze", f5p:"Naprawdę ciemne noce, deszcz, mgła i pioruny, które potrafią podpalić las.",
-    f6h:"Bronie i umiejętności", f6p:"Siekiera, pistolet, strzelba, kusza, miotacz ognia i miny, do tego drzewko umiejętności i wierne psy.",
-    shotsH:"Zrzuty ekranu", shotsP:"Prosto z aktualnej wersji gry.",
-    joinH:"Dołącz do testów", joinP:"Crashwood jest w zamkniętych testach w Google Play. Testerzy grają pierwsi i mają wpływ na grę.",
-    s1:"Kliknij przycisk i dołącz do testu kontem Google, którego używasz na telefonie z Androidem.",
-    s2:"Zainstaluj Crashwood z Google Play, za darmo.",
-    s3:"Graj, nie odinstalowuj gry przez 14 dni i napisz, co o niej myślisz.",
-    cta2:"Dołącz do testów", soon:"Premiera w Google Play: wkrótce", privacy:"Polityka prywatności"
-  }
-};
-const EN = {};
-document.querySelectorAll("[data-i18n]").forEach(el=>EN[el.dataset.i18n]=el.textContent);
-T.en = EN;
+
+// [id, sheet, frameW, frameH, frames, scale, wave EN, wave PL, name EN, name PL, desc EN, desc PL, boss]
+const BEASTS = [
+ ["normal","normal_walk.png",96,128,9,1.05,"Wave 1","Fala 1","Zombie","Zombie","Slow but relentless. There are always more of them.","Powolny, ale nieustępliwy. Zawsze jest ich więcej."],
+ ["fast","fast_walk.png",96,128,9,1.05,"Wave 1","Fala 1","Runner","Biegacz","Fragile and fast. Gets to you before you reload.","Kruchy i szybki. Dopada cię, zanim przeładujesz."],
+ ["dog","dog_walk.png",96,96,12,1.15,"Wave 3","Fala 3","Zombie dog","Zombie-pies","Hunts in packs and always goes for you, not the camp.","Poluje w stadzie i zawsze goni ciebie, nie obóz."],
+ ["tank","tank_walk.png",125,166,9,.85,"Wave 4","Fala 4","Tank","Czołg","A wall of rotten muscle that tears through barricades.","Ściana zgniłych mięśni, która przebija się przez barykady."],
+ ["spitter","spitter_walk.png",96,128,9,1.05,"Wave 4","Fala 4","Spitter","Plujący","Spits acid from range and leaves burning puddles.","Pluje kwasem z daleka i zostawia parzące kałuże."],
+ ["bloater","bloater_walk.png",115,154,9,.9,"Wave 5","Fala 5","Bloater","Wybuchający","Explodes next to you, or when it dies. Keep your distance.","Wybucha obok ciebie albo gdy zginie. Trzymaj dystans."],
+ ["helmet","helmet_walk.png",96,128,9,1.05,"Wave 6","Fala 6","Armored zombie","Zombie w hełmie","Bullets bounce off the front. Flank it.","Kule od przodu się odbijają. Zajdź go z boku."],
+ ["fur","fur_walk.png",96,128,9,1.05,"Winter","Zima","Fur coat zombie","Zombie w kożuchu","Shows up when snow falls. Tough and hard to stop.","Pojawia się, gdy spadnie śnieg. Wytrzymały i trudny do zatrzymania."],
+ ["wolf","wolf_walk.png",96,96,12,1.15,"Winter","Zima","Grey wolf","Szary wilk","The fastest thing in the forest. Comes in packs.","Najszybsze stworzenie w lesie. Przychodzi watahą."],
+ ["alpha","alpha_walk.png",96,96,12,1.3,"Winter","Zima","Alpha wolf","Wilk alfa","Leads the pack and howls to make every wolf faster.","Prowadzi watahę i wyciem przyspiesza wszystkie wilki."],
+ ["brute","brute_walk.png",173,230,9,.65,"Every 10 waves","Co 10 fal","The Butcher","Rzeźnik","A colossal boss whose ground slam sends a shockwave through your camp.","Ogromny boss, którego uderzenie w ziemię wysyła falę uderzeniową przez obóz.",1],
+ ["chief","tank_walk.png",125,166,9,.95,"Every 5 waves","Co 5 fal","The Chief","Herszt","An enraged tank that leads the wave. Drops a trophy helmet.","Rozwścieczony czołg prowadzący falę. Zostawia hełm na trofeum.",1],
+ ["bear","boss_bear.png",176,176,5,.85,"Cave","Jaskinia","Cave bear","Niedźwiedź","Guards the treasure deep in a cave. Charges without warning.","Pilnuje skarbu w głębi jaskini. Szarżuje bez ostrzeżenia.",1],
+ ["swamp","swamp_walk.png",125,166,9,.9,"Swamp cave","Bagienna jaskinia","Swamp thing","Bagiennik","Rises from the swamp cave and spits corrosive acid.","Wyłania się z bagiennej jaskini i pluje żrącym kwasem.",1],
+ ["patient","brute_walk.png",173,230,9,.65,"???","???","Patient Zero","Pacjent Zero","Where it all began. Hidden somewhere beneath the forest.","Tu wszystko się zaczęło. Ukryty gdzieś pod lasem.",2],
+];
+
+const SURV = [
+ ["ola","Ola","Flight attendant","Stewardesa","Medical bag","Torba medyczna","+3 medkits, healing 50% stronger","+3 apteczki, leczenie o 50% mocniejsze"],
+ ["marek","Marek","Co-pilot","Drugi pilot","Aviation map","Mapa lotnicza","Arrows point to supply drop crates","Strzałki wskazują skrzynie zrzutu"],
+ ["bartek","Bartek","Mechanic","Mechanik","Toolbox","Skrzynka narzędzi","Workshop +1 level and 2 reinforced barricades","Warsztat +1 poziom i 2 wzmocnione barykady"],
+ ["kasia","Kasia","Hunter","Myśliwa","Hunting knife","Nóż myśliwski","Twice as much meat from hunting","Dwa razy więcej mięsa z polowania"],
+ ["tomek","Tomek","Radio operator","Radiooperator","Radio","Radiostacja","Hear the horde earlier: +30 s break","Słyszysz hordę wcześniej: +30 s przerwy"],
+ ["zosia","Zosia","Cook","Kucharka","Cooking pot","Kociołek","Cook twice as fast, food fills you up more","Pieczesz dwa razy szybciej, jedzenie bardziej syci"],
+ ["henryk","Henryk","Veteran","Weteran","Bulletproof vest","Kamizelka kuloodporna","Take 20% less damage","Dostajesz o 20% mniej obrażeń"],
+ ["julka","Julka","Scout","Harcerka","Survival kit","Zestaw survivalowy","Get hungry 30% slower, +1 medkit","Głodniejesz o 30% wolniej, +1 apteczka"],
+];
+
+let lang = "en", tab = "horde", lbIndex = 0;
+function el(html){const t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstChild;}
+function bi(en,pl){return `<span class="en">${en}</span><span class="pl">${pl}</span>`;}
+
+function renderBeasts(){
+  const box=document.getElementById("beasts"); box.innerHTML="";
+  BEASTS.forEach(b=>{
+    const [id,sheet,fw,fh,n,sc,wEn,wPl,nEn,nPl,dEn,dPl,boss]=b;
+    const isBoss=!!boss; if((tab==="boss")!==isBoss) return;
+    const w=Math.round(fw*sc), h=Math.round(fh*sc);
+    const tint=id==="chief"?"filter:hue-rotate(-40deg) saturate(1.5) drop-shadow(0 0 8px rgba(255,80,40,.5));":"";
+    const card=el(`<div class="beast${isBoss?" boss":""}${boss===2?" mystery":""}" tabindex="0">
+      <div class="spr"><i style="width:${w}px;height:${h}px;background-image:url(img/wrogowie/${sheet});background-size:${w*n}px ${h}px;--end:-${w*n}px;animation-timing-function:steps(${n});${tint}"></i></div>
+      <h3>${bi(nEn,nPl)}</h3><span class="wave">${bi(wEn,wPl)}</span><p>${bi(dEn,dPl)}</p></div>`);
+    card.addEventListener("click",()=>card.classList.toggle("play"));
+    box.appendChild(card);
+  });
+}
+function renderSurvivors(){
+  const box=document.getElementById("survivors-grid");
+  SURV.forEach(s=>{
+    const [id,name,rEn,rPl,iEn,iPl,dEn,dPl]=s;
+    box.appendChild(el(`<div class="surv paper"><div class="ph"><img src="img/rozbitkowie/${id}.png" alt="${name}"></div>
+      <h3>${name}</h3><div class="role">${bi(rEn,rPl)}</div><p class="item"><b>${bi(iEn,iPl)}</b>${bi(dEn,dPl)}</p></div>`));
+  });
+}
+function shotSrc(i){return `img/${lang}/${SHOTS[i]}.webp`;}
+function renderGallery(){
+  const box=document.getElementById("gallery-grid"); box.innerHTML="";
+  SHOTS.forEach((s,i)=>{
+    const b=el(`<button type="button" aria-label="Screenshot ${i+1}"><img src="${shotSrc(i)}" alt="" loading="lazy" width="1280" height="720"></button>`);
+    b.onclick=()=>openLb(i); box.appendChild(b);
+  });
+}
+const lb=document.getElementById("lb"), lbImg=lb.querySelector("img");
+function openLb(i){lbIndex=(i+SHOTS.length)%SHOTS.length;lbImg.src=shotSrc(lbIndex);lb.classList.add("open");}
+function closeLb(){lb.classList.remove("open");}
+lb.querySelector(".prev").onclick=e=>{e.stopPropagation();openLb(lbIndex-1)};
+lb.querySelector(".next").onclick=e=>{e.stopPropagation();openLb(lbIndex+1)};
+lb.querySelector(".close").onclick=closeLb;
+lb.onclick=e=>{if(e.target===lb)closeLb()};
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")closeLb();if(e.key==="ArrowLeft")openLb(lbIndex-1);if(e.key==="ArrowRight")openLb(lbIndex+1);});
 
 function setLang(l){
-  if(!T[l]) l="en";
-  document.documentElement.lang=l;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n]; if(v) el.textContent=v;});
-  document.querySelectorAll("[data-set-lang]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.setLang===l));
-  const box=document.getElementById("shots"); box.innerHTML="";
-  SHOTS.forEach(s=>{
-    const b=document.createElement("button"); b.type="button";
-    const i=document.createElement("img"); i.loading="lazy"; i.width=1280; i.height=720;
-    i.src=`img/${l}/${s}.webp`; i.alt=""; b.appendChild(i);
-    b.onclick=()=>{const lb=document.getElementById("lb"); lb.querySelector("img").src=i.src; lb.classList.add("open");};
-    box.appendChild(b);
-  });
-  try{localStorage.setItem("lang",l)}catch(e){}
+  lang=(l==="pl")?"pl":"en";
+  document.documentElement.lang=lang;
+  document.querySelectorAll("[data-set-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.setLang===lang));
+  renderGallery();
+  try{localStorage.setItem("lang",lang)}catch(e){}
 }
-document.getElementById("lb").onclick=e=>e.currentTarget.classList.remove("open");
-document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("lb").classList.remove("open")});
 document.querySelectorAll("[data-set-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.setLang));
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{
+  tab=b.dataset.tab; document.querySelectorAll("[data-tab]").forEach(x=>x.setAttribute("aria-selected",x===b)); renderBeasts();
+});
+document.getElementById("more").onclick=e=>{document.getElementById("log").classList.remove("collapsed");e.currentTarget.parentElement.remove();};
 document.querySelectorAll("[data-join]").forEach(a=>a.href=JOIN_URL);
+
+const em=document.getElementById("embers");
+for(let i=0;i<22;i++){const s=document.createElement("i");s.style.left=(Math.random()*100)+"%";s.style.setProperty("--dx",(Math.random()*120-60)+"px");
+  s.style.animationDuration=(7+Math.random()*9)+"s";s.style.animationDelay=(-Math.random()*14)+"s";const z=2+Math.random()*3;s.style.width=s.style.height=z+"px";em.appendChild(s);}
+
+const nav=document.getElementById("nav");
+const onScroll=()=>nav.classList.toggle("solid",scrollY>40); onScroll(); addEventListener("scroll",onScroll,{passive:true});
+
+renderBeasts(); renderSurvivors();
 let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
 const q=new URLSearchParams(location.search).get("lang");
-setLang(q || saved || ((navigator.language||"").toLowerCase().startsWith("pl")?"pl":"en"));
+setLang(q||saved||((navigator.language||"").toLowerCase().startsWith("pl")?"pl":"en"));
+
+const io=("IntersectionObserver" in window)?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{rootMargin:"0px 0px -8% 0px"}):null;
+document.querySelectorAll(".rv").forEach(n=>io?io.observe(n):n.classList.add("in"));
 </script>
 </body>
 </html>
