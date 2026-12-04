@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crashwood: Survive the Night</title>
+<meta name="description" content="Crashwood – survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies. A mobile survival game for Android.">
+<link rel="canonical" href="https://crashwoodgame.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crashwood: Survive the Night">
+<meta property="og:description" content="Survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies.">
+<meta property="og:image" content="https://crashwoodgame.com/img/og.jpg">
+<meta property="og:url" content="https://crashwoodgame.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14110d">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#14110d;--bg2:#1d1913;--card:#251f17;--line:#3a3125;
+  --fg:#f2ebdd;--muted:#b9ad97;--acc:#f29a2e;--acc2:#ffc561;--green:#7fae4a;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+img,video{max-width:100%;display:block}
+a{color:var(--acc2)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+.top{position:absolute;top:0;left:0;right:0;z-index:5}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--fg);text-decoration:none;font-family:"Rubik Dirt",Rubik,sans-serif;font-size:1.3rem;letter-spacing:.04em}
+.brand img{width:36px;height:36px;border-radius:9px}
+.lang{display:flex;gap:4px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px}
+.lang button{all:unset;cursor:pointer;padding:4px 12px;border-radius:999px;font-size:.85rem;font-weight:500;color:var(--muted)}
+.lang button[aria-pressed=true]{background:var(--acc);color:#1a1208}
+.hero{position:relative;min-height:min(80vh,620px);display:flex;align-items:flex-end;overflow:hidden;
+  background:#0c0a07 url(img/hero.webp) center top/cover no-repeat}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,10,7,.35) 0%,rgba(12,10,7,.15) 35%,rgba(20,17,13,.85) 75%,var(--bg) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:56px;padding-top:120px;width:100%}
+.hero-row{display:flex;gap:22px;align-items:center}
+.hero-icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 40px rgba(0,0,0,.6);flex:none}
+h1{font-family:"Rubik Dirt",Rubik,sans-serif;font-weight:400;font-size:clamp(2.6rem,9vw,5.2rem);line-height:.95;margin:0;letter-spacing:.03em;
+  background:linear-gradient(180deg,#ffd27a 0%,#f29a2e 55%,#c8641a 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 4px 0 #4a2208) drop-shadow(0 8px 18px rgba(0,0,0,.7))}
+.tag{font-size:clamp(1.05rem,2.6vw,1.35rem);margin:14px 0 0;max-width:640px;color:#efe6d4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:12px;font-weight:700;text-decoration:none;font-size:1.02rem;transition:transform .12s,filter .12s}
+.btn:hover{transform:translateY(-1px);filter:brightness(1.08)}
+.btn-main{background:linear-gradient(180deg,#ffb54a,#e7841e);color:#1a1208;box-shadow:0 4px 0 #8a4a10,0 10px 24px rgba(0,0,0,.45)}
+.btn-ghost{background:rgba(0,0,0,.5);color:var(--fg);border:1px solid rgba(255,255,255,.22)}
+.btn svg{width:20px;height:20px;flex:none}
+.note{font-size:.88rem;color:var(--muted);margin-top:12px}
+section{padding:64px 0}
+h2{font-family:"Rubik Dirt",Rubik,sans-serif;font-weight:400;font-size:clamp(1.7rem,4.5vw,2.4rem);letter-spacing:.02em;margin:0 0 8px;color:var(--acc2)}
+.lead{color:var(--muted);margin:0 0 28px;max-width:680px}
+.video{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;box-shadow:0 20px 60px rgba(0,0,0,.5);aspect-ratio:16/9}
+.video video{width:100%;height:100%;object-fit:cover}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
+.feat .ic{font-size:1.6rem;line-height:1}
+.feat h3{margin:10px 0 4px;font-size:1.08rem}
+.feat p{margin:0;color:var(--muted);font-size:.95rem}
+.shots{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.shots button{all:unset;cursor:zoom-in;border-radius:12px;overflow:hidden;border:1px solid var(--line);display:block;aspect-ratio:16/9;background:#000}
+.shots img{width:100%;height:100%;object-fit:cover;transition:transform .25s}
+.shots button:hover img{transform:scale(1.03)}
+.shots button:focus-visible{outline:3px solid var(--acc)}
+.alt{background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.join{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:center}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 14px 44px}
+.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;background:var(--acc);color:#1a1208;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.panel img{width:96px;height:96px;border-radius:22px;margin:0 auto 12px}
+.panel .btn{justify-content:center;width:100%}
+.soon{display:inline-block;margin-top:12px;font-size:.85rem;color:var(--muted);border:1px dashed var(--line);border-radius:999px;padding:4px 12px}
+footer{padding:36px 0 48px;color:var(--muted);font-size:.92rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+footer a{color:var(--muted)}
+.lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:16px;cursor:zoom-out}
+.lb.open{display:flex}
+.lb img{max-height:92vh;border-radius:10px}
+[data-lang-only]{display:none}
+@media (max-width:760px){
+  .hero{min-height:auto;background-position:62% center}
+  .hero .wrap{padding-top:96px;padding-bottom:36px}
+  .hero-icon{width:76px;height:76px;border-radius:18px}
+  .hero-row{gap:14px}
+  .shots{grid-template-columns:1fr}
+  .join{grid-template-columns:1fr}
+  section{padding:48px 0}
+  .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn,.shots img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <a class="brand" href="/"><img src="img/ikona.png" alt="" width="36" height="36">Crashwood</a>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set-lang="en" aria-pressed="true">EN</button>
+    <button type="button" data-set-lang="pl" aria-pressed="false">PL</button>
+  </div>
+</div></header>
+
+<section class="hero" aria-label="Crashwood">
+  <div class="wrap">
+    <div class="hero-row">
+      <img class="hero-icon" src="img/ikona.png" alt="Crashwood icon" width="112" height="112">
+      <h1>Crashwood</h1>
+    </div>
+    <p class="tag" data-i18n="tag">Your plane went down in the middle of a dark forest. Pitch your tent, find other survivors and hold off 100 waves of zombies.</p>
+    <div class="cta">
+      <a class="btn btn-main" data-join href="#join">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.6 1.8c-.4.3-.6.8-.6 1.4v17.6c0 .6.2 1.1.6 1.4l9.9-10.2L3.6 1.8zm11.3 8.8L5.4 1.1l11.7 6.8-2.2 2.7zm0 2.8 2.2 2.7-11.7 6.8 9.5-9.5zm6.4-3.1c.9.5.9 1.9 0 2.4l-2.6 1.5-2.5-2.7 2.5-2.7 2.6 1.5z"/></svg>
+        <span data-i18n="cta">Join the beta on Android</span>
+      </a>
+      <a class="btn btn-ghost" href="#trailer">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <span data-i18n="watch">Watch the trailer</span>
+      </a>
+    </div>
+    <p class="note" data-i18n="note">Free · Android 7.0+ · no account, no data collection</p>
+  </div>
+</section>
+
+<section id="trailer">
+  <div class="wrap">
+    <h2 data-i18n="trailerH">Trailer</h2>
+    <p class="lead" data-i18n="trailerP">From the crash to the first night in the forest, in 30 seconds.</p>
+    <div class="video">
+      <video controls preload="metadata" playsinline poster="img/zwiastun.jpg">
+        <source src="zwiastun.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <h2 data-i18n="featH">What awaits you</h2>
+    <p class="lead" data-i18n="featP">A wave-defense survival game with a hand-drawn look, made for phones.</p>
+    <div class="features">
+      <div class="feat"><div class="ic">🧟</div><h3 data-i18n="f1h">100 waves of the undead</h3><p data-i18n="f1p">Runners, tanks, spitters, crows and the Butcher every 10 waves. Every night gets harder.</p></div>
+      <div class="feat"><div class="ic">⛺</div><h3 data-i18n="f2h">Build your camp</h3><p data-i18n="f2p">Upgrade the tent and its workstations, put up barricades, moats, palisades and turrets.</p></div>
+      <div class="feat"><div class="ic">🌲</div><h3 data-i18n="f3h">A new forest every game</h3><p data-i18n="f3p">Random maps with rivers, lakes and caves. Chop trees, hunt and fish between waves.</p></div>
+      <div class="feat"><div class="ic">🧭</div><h3 data-i18n="f4h">Find the survivors</h3><p data-i18n="f4p">Crash survivors are hiding in the forest. Help them and they join your camp with their skills.</p></div>
+      <div class="feat"><div class="ic">🌙</div><h3 data-i18n="f5h">Day, night and storms</h3><p data-i18n="f5p">Truly dark nights, rain, fog and lightning that can set the forest on fire.</p></div>
+      <div class="feat"><div class="ic">🔦</div><h3 data-i18n="f6h">Weapons and skills</h3><p data-i18n="f6p">Axe, pistol, shotgun, crossbow, flamethrower and mines, plus a skill tree and loyal dogs.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="screens">
+  <div class="wrap">
+    <h2 data-i18n="shotsH">Screenshots</h2>
+    <p class="lead" data-i18n="shotsP">Straight from the current version of the game.</p>
+    <div class="shots" id="shots"></div>
+  </div>
+</section>
+
+<section id="join" class="alt">
+  <div class="wrap join">
+    <div>
+      <h2 data-i18n="joinH">Join the beta test</h2>
+      <p class="lead" data-i18n="joinP">Crashwood is in closed testing on Google Play. Testers play first and help shape the game.</p>
+      <ol class="steps">
+        <li data-i18n="s1">Tap the button and join the test with the Google account you use on your Android phone.</li>
+        <li data-i18n="s2">Install Crashwood from Google Play, it is free.</li>
+        <li data-i18n="s3">Play, keep the game installed for 14 days and tell us what you think.</li>
+      </ol>
+    </div>
+    <div class="panel">
+      <img src="img/ikona.png" alt="" width="96" height="96">
+      <a class="btn btn-main" data-join href="#join"><span data-i18n="cta2">Join the test</span></a>
+      <div class="soon" data-i18n="soon">Public release on Google Play: coming soon</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Kamil Pęcherski</span>
+    <span><a href="/privacy/" data-i18n="privacy">Privacy Policy</a> · <a href="mailto:kontakt@crashwoodgame.com">kontakt@crashwoodgame.com</a></span>
+  </div>
+</footer>
+
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Screenshot"><img alt=""></div>
+
+<script>
+// Link do testu zamkniętego Google Play. Gdy będzie gotowy, wstaw go tutaj.
+const JOIN_URL = "mailto:kontakt@crashwoodgame.com?subject=Crashwood%20beta%20tester";
+
+const SHOTS = ["01_horda","02_boss","03_bronie","04_rozbitkowie","05_namiot","06_noc","07_burza","08_mapa"];
+const T = {
+  pl:{
+    tag:"Twój samolot rozbił się w środku ciemnego lasu. Rozbij namiot, odnajdź innych rozbitków i odeprzyj 100 fal zombie.",
+    cta:"Dołącz do testów na Androidzie", watch:"Obejrzyj zwiastun",
+    note:"Za darmo · Android 7.0+ · bez konta i bez zbierania danych",
+    trailerH:"Zwiastun", trailerP:"Od katastrofy do pierwszej nocy w lesie, w 30 sekund.",
+    featH:"Co Cię czeka", featP:"Survival z obroną przed falami, w ręcznie rysowanym stylu, zrobiony z myślą o telefonach.",
+    f1h:"100 fal nieumarłych", f1p:"Biegacze, czołgi, plujące, wrony i Rzeźnik co 10 fal. Każda noc jest trudniejsza.",
+    f2h:"Zbuduj obóz", f2p:"Ulepszaj namiot i stanowiska, stawiaj barykady, fosy, palisady i działka.",
+    f3h:"Nowy las w każdej grze", f3p:"Losowe mapy z rzekami, jeziorami i jaskiniami. Między falami ścinaj drzewa, poluj i łów ryby.",
+    f4h:"Odnajdź rozbitków", f4p:"W lesie ukrywają się ocaleni z katastrofy. Pomóż im, a dołączą do obozu ze swoimi umiejętnościami.",
+    f5h:"Dzień, noc i burze", f5p:"Naprawdę ciemne noce, deszcz, mgła i pioruny, które potrafią podpalić las.",
+    f6h:"Bronie i umiejętności", f6p:"Siekiera, pistolet, strzelba, kusza, miotacz ognia i miny, do tego drzewko umiejętności i wierne psy.",
+    shotsH:"Zrzuty ekranu", shotsP:"Prosto z aktualnej wersji gry.",
+    joinH:"Dołącz do testów", joinP:"Crashwood jest w zamkniętych testach w Google Play. Testerzy grają pierwsi i mają wpływ na grę.",
+    s1:"Kliknij przycisk i dołącz do testu kontem Google, którego używasz na telefonie z Androidem.",
+    s2:"Zainstaluj Crashwood z Google Play, za darmo.",
+    s3:"Graj, nie odinstalowuj gry przez 14 dni i napisz, co o niej myślisz.",
+    cta2:"Dołącz do testów", soon:"Premiera w Google Play: wkrótce", privacy:"Polityka prywatności"
+  }
+};
+const EN = {};
+document.querySelectorAll("[data-i18n]").forEach(el=>EN[el.dataset.i18n]=el.textContent);
+T.en = EN;
+
+function setLang(l){
+  if(!T[l]) l="en";
+  document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(el=>{const v=T[l][el.dataset.i18n]; if(v) el.textContent=v;});
+  document.querySelectorAll("[data-set-lang]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.setLang===l));
+  const box=document.getElementById("shots"); box.innerHTML="";
+  SHOTS.forEach(s=>{
+    const b=document.createElement("button"); b.type="button";
+    const i=document.createElement("img"); i.loading="lazy"; i.width=1280; i.height=720;
+    i.src=`img/${l}/${s}.webp`; i.alt=""; b.appendChild(i);
+    b.onclick=()=>{const lb=document.getElementById("lb"); lb.querySelector("img").src=i.src; lb.classList.add("open");};
+    box.appendChild(b);
+  });
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.getElementById("lb").onclick=e=>e.currentTarget.classList.remove("open");
+document.addEventListener("keydown",e=>{if(e.key==="Escape")document.getElementById("lb").classList.remove("open")});
+document.querySelectorAll("[data-set-lang]").forEach(b=>b.onclick=()=>setLang(b.dataset.setLang));
+document.querySelectorAll("[data-join]").forEach(a=>a.href=JOIN_URL);
+let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
+const q=new URLSearchParams(location.search).get("lang");
+setLang(q || saved || ((navigator.language||"").toLowerCase().startsWith("pl")?"pl":"en"));
+</script>
+</body>
+</html>
