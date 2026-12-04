@@ -23,7 +23,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/rubik-a.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/img/hero_oboz.webp" as="image" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" href="/img/hero_oboz_m.webp" as="image" media="(max-width:900px)" fetchpriority="high">
+<link rel="preload" href="/img/hero_oboz_m.webp" as="image" media="(max-width:900px) and (orientation:landscape)" fetchpriority="high">
+<link rel="preload" href="/img/hero_oboz_p.webp" as="image" media="(max-width:900px) and (orientation:portrait)" fetchpriority="high">
 <link rel="alternate" hreflang="en" href="https://crashwoodgame.com/?lang=en">
 <link rel="alternate" hreflang="pl" href="https://crashwoodgame.com/?lang=pl">
 <link rel="alternate" hreflang="x-default" href="https://crashwoodgame.com/">
@@ -31,8 +32,6 @@
 {"@context": "https://schema.org", "@type": "VideoGame", "name": "Crashwood: Survive the Night", "alternateName": "Crashwood", "url": "https://crashwoodgame.com/", "image": "https://crashwoodgame.com/img/og.jpg", "description": "Survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies. A pixel-art survival and base-defense game for Android.", "gamePlatform": "Android", "operatingSystem": "Android 7.0+", "applicationCategory": "Game", "genre": ["Survival", "Tower defense", "Action"], "inLanguage": ["en", "pl", "de", "es", "pt-BR", "uk"], "playMode": ["SinglePlayer", "CoOp"], "author": {"@type": "Person", "name": "Kamil Pęcherski"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "trailer": {"@type": "VideoObject", "name": "Crashwood trailer", "description": "Crashwood gameplay trailer", "thumbnailUrl": "https://crashwoodgame.com/img/zwiastun.jpg", "contentUrl": "https://crashwoodgame.com/zwiastun.mp4", "uploadDate": "2026-12-04"}, "screenshot": ["https://crashwoodgame.com/img/en/01_horda.webp"]}
 </script>
 <style>
-@font-face{font-family:"Rubik Dirt";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rubikdirt-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
-@font-face{font-family:"Rubik Dirt";font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/rubikdirt-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 @font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
 @font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 :root{
@@ -69,17 +68,15 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
 .menu-open .burger span{background:transparent}
 .menu-open .burger span::before{transform:translateY(6px) rotate(45deg)}
 .menu-open .burger span::after{transform:translateY(-6px) rotate(-45deg)}
-.drawer{position:fixed;inset:0;z-index:19;background:rgba(12,10,7,.97);backdrop-filter:blur(6px);display:flex;flex-direction:column;justify-content:flex-start;align-items:center;gap:2px;padding:70px 0 28px;overflow-y:auto;opacity:0;pointer-events:none;transition:opacity .25s}
-.drawer a{font-family:"Rubik Dirt",Rubik,sans-serif;font-size:1.9rem;color:var(--fg);text-decoration:none;padding:8px 18px;transform:translateY(12px);opacity:0;transition:transform .35s,opacity .35s,color .2s}
-.drawer a.active{color:var(--acc2)}
-.drawer>:first-child{margin-top:auto}.drawer>:last-child{margin-bottom:auto}
-@media (max-height:760px){.drawer a{font-size:1.55rem;padding:6px 18px}}
-@media (max-height:500px){.drawer{flex-direction:row;flex-wrap:wrap;justify-content:center;align-content:center;padding:64px 40px 16px;gap:0 10px}.drawer>:first-child,.drawer>:last-child{margin:0}.drawer a{font-size:1.25rem}.drawer .btn{flex-basis:auto;margin:10px 30% 0}}
-.menu-open .drawer{opacity:1;pointer-events:auto}
-.menu-open .drawer a{transform:none;opacity:1}
-.drawer a:nth-child(2){transition-delay:.03s}.drawer a:nth-child(3){transition-delay:.06s}.drawer a:nth-child(4){transition-delay:.09s}.drawer a:nth-child(5){transition-delay:.12s}.drawer a:nth-child(6){transition-delay:.15s}.drawer a:nth-child(7){transition-delay:.18s}
-.drawer .btn{margin-top:18px;font-size:1.15rem}
-.menu-open{overflow:hidden}
+.scrim{position:fixed;inset:0;z-index:18;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s}
+.menu-open .scrim{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:58px;left:10px;right:10px;z-index:19;max-height:calc(100vh - 74px);max-height:calc(100svh - 74px);overflow-y:auto;background:rgba(20,16,11,.98);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(0,0,0,.6);display:grid;grid-template-columns:1fr 1fr;gap:2px 8px;padding:12px;opacity:0;pointer-events:none;transform:translateY(-12px);transition:opacity .22s,transform .25s}
+.drawer a{font-family:"Rubik Dirt",Rubik,sans-serif;font-size:1.15rem;color:var(--fg);text-decoration:none;padding:12px 12px;border-radius:10px;transition:background .2s,color .2s}
+.drawer a:hover{background:rgba(255,255,255,.05)}
+.drawer a.active{color:var(--acc2);background:rgba(246,163,58,.1)}
+.menu-open .drawer{opacity:1;pointer-events:auto;transform:none}
+.drawer .btn{grid-column:1/-1;justify-self:center;margin:8px 0 4px;font-size:1.05rem}
+@media (min-width:600px){.drawer{left:auto;width:420px}}
 .flash{animation:flash 1.1s ease}
 @keyframes flash{0%{box-shadow:inset 0 0 0 0 rgba(246,163,58,0)}30%{box-shadow:inset 0 0 0 3px rgba(246,163,58,.5)}100%{box-shadow:inset 0 0 0 0 rgba(246,163,58,0)}}
 .lang{display:flex;gap:2px;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.15);border-radius:999px;padding:3px}
@@ -101,6 +98,7 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--night)}
 @media (max-width:900px){.hero-bg{background-image:url(img/hero_oboz_m.webp)!important}}
+@media (max-width:900px) and (orientation:portrait){.hero-bg{background-image:url(img/hero_oboz_p.webp)!important;background-position:50% 50%!important}}
 @media (max-width:760px){.hero-bg{filter:brightness(1)!important}}
 .hero-bg{position:absolute;inset:-4%;background:url(img/hero_oboz.webp) 45% 45%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;will-change:transform;filter:brightness(1.3) saturate(1.1)}
 @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
@@ -109,15 +107,15 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
   linear-gradient(180deg,rgba(10,8,6,.55) 0%,rgba(10,8,6,0) 25%,rgba(10,8,6,0) 55%,var(--bg) 100%)}
 .hero .wrap{position:relative;z-index:3;text-align:center;padding-top:90px;padding-bottom:130px;width:100%}
 .hero .logo{width:min(760px,92%);height:auto;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7));animation:drop .9s cubic-bezier(.2,1.4,.4,1) both}
-@keyframes drop{from{opacity:0;transform:translateY(-30px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes drop{from{transform:translateY(-24px) scale(.96)}to{transform:none}}
 .hero .sub-title{font-family:"Rubik Dirt",Rubik,sans-serif;color:var(--acc2);font-size:clamp(1.1rem,3vw,1.6rem);margin:6px 0 0;text-shadow:0 3px 12px rgba(0,0,0,.9);letter-spacing:.08em}
 .hero .tag{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:660px;margin:18px auto 0;text-shadow:0 2px 12px rgba(0,0,0,.95)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
 .chip{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:500;backdrop-filter:blur(4px)}
-.walker{position:absolute;bottom:30px;left:0;z-index:4;width:72px;height:96px;background:url(img/rozbitkowie/gracz_walk.webp) 0 0/576px 96px;
-  animation:walk .8s steps(8) infinite,cross 28s linear infinite;pointer-events:none}
-@keyframes walk{to{background-position:-576px 0}}
+.walker{position:absolute;bottom:30px;left:0;z-index:4;width:72px;height:96px;overflow:hidden;animation:cross 28s linear infinite;pointer-events:none;will-change:transform}
+.walker i{display:block;width:576px;height:96px;background:url(img/rozbitkowie/gracz_walk.webp) 0 0/576px 96px;animation:walk .8s steps(8) infinite;will-change:transform}
+@keyframes walk{to{transform:translateX(-576px)}}
 @keyframes cross{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 40px))}}
 .embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px rgba(255,150,40,.7);opacity:0;animation:ember linear infinite}
@@ -158,7 +156,8 @@ h2 em{font-style:normal;color:var(--acc2)}
 
 /* night banner */
 .banner{position:relative;min-height:62vh;display:flex;align-items:center;overflow:hidden;padding:0}
-.banner .bg{position:absolute;inset:0;background:url(img/noc_horda.webp) right center/auto 100%;background-color:#0e0b07}
+.banner .bg{position:absolute;inset:0;background:#0e0b07 right center/auto 100% no-repeat}
+.banner.lz .bg{background-image:url(img/noc_horda.webp)}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.95) 0%,rgba(14,11,8,.65) 45%,rgba(14,11,8,.05) 100%),linear-gradient(180deg,var(--bg2) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,var(--bg2) 100%)}
 .banner .wrap{position:relative;z-index:2;width:100%;padding-top:70px;padding-bottom:70px}
 .banner h2{font-size:clamp(2.2rem,6vw,4rem);max-width:600px}
@@ -176,6 +175,7 @@ h2 em{font-style:normal;color:var(--acc2)}
 .beast:hover,.beast:focus-visible{transform:translateY(-4px)}
 .beast .spr{height:150px;display:flex;align-items:flex-end;justify-content:center;margin-bottom:8px;position:relative}
 .beast .spr::after{content:"";position:absolute;bottom:0;left:50%;width:60%;height:12px;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(0,0,0,.5),transparent);z-index:0}
+.lz .beast .spr i,.beasts.lz .spr i{background-image:var(--bg)}
 .beast .spr i{display:block;position:relative;z-index:1;background-repeat:no-repeat;animation:sheet .9s infinite;animation-play-state:paused}
 .beast:hover .spr i,.beast:focus-visible .spr i,.beast.play .spr i{animation-play-state:running}
 @keyframes sheet{to{background-position-x:var(--end)}}
@@ -342,7 +342,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
 <body>
 
 <nav class="nav" id="nav"><div class="wrap">
-  <a class="brand" href="#top" aria-label="Crashwood"><img src="img/logo_800.webp" alt="Crashwood" width="174" height="26"></a>
+  <a class="brand" href="#top" aria-label="Crashwood"><img src="img/logo_400.webp" alt="Crashwood" width="174" height="26"></a>
   <div class="links">
     <a href="#story"><span class="en">Story</span><span class="pl">Fabuła</span></a>
     <a href="#features"><span class="en">Features</span><span class="pl">Gra</span></a>
@@ -358,6 +358,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   </div>
   <button class="burger" type="button" id="burger" aria-label="Menu" aria-expanded="false"><span></span></button>
 </div></nav>
+<div class="scrim" id="scrim"></div>
 <div class="drawer" id="drawer" aria-hidden="true" inert>
   <a href="#story"><span class="en">Story</span><span class="pl">Fabuła</span></a>
   <a href="#features"><span class="en">Features</span><span class="pl">Gra</span></a>
@@ -374,7 +375,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   <div class="hero-bg" role="img" aria-label="Night camp under attack by a zombie horde"></div>
   <div class="embers" id="embers" aria-hidden="true"></div>
   <div class="wrap">
-    <h1 style="margin:0"><img class="logo" src="img/logo.webp" srcset="img/logo_800.webp 800w, img/logo.webp 1100w" sizes="(max-width:820px) 92vw, 760px" alt="Crashwood" width="1100" height="164" fetchpriority="high"></h1>
+    <h1 style="margin:0"><img class="logo" src="img/logo.webp" srcset="img/logo_400.webp 400w, img/logo_800.webp 800w, img/logo.webp 1100w" sizes="(max-width:820px) 92vw, 760px" alt="Crashwood" width="1100" height="164" fetchpriority="high"></h1>
     <p class="sub-title"><span class="en">SURVIVE THE NIGHT</span><span class="pl">PRZETRWAJ NOC</span></p>
     <p class="tag">
       <span class="en">Your plane went down over a dark forest. Pitch your tent, find the other survivors and hold your camp against 100 waves of the undead.</span>
@@ -397,7 +398,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
       <span class="chip"><span class="en">6 languages</span><span class="pl">6 języków</span></span>
     </div>
   </div>
-  <div class="walker" aria-hidden="true"></div>
+  <div class="walker" aria-hidden="true"><i></i></div>
   <a class="scroll-hint" href="#story" aria-label="Scroll">▼</a>
 </header>
 
@@ -408,7 +409,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
       <span class="kicker"><span class="en">The trailer</span><span class="pl">Zwiastun</span></span>
       <h2><span class="en">One parachute. <em>One tent.</em> A forest full of the dead.</span><span class="pl">Jeden spadochron. <em>Jeden namiot.</em> Las pełen umarłych.</span></h2>
       <div class="video">
-        <video controls preload="metadata" playsinline poster="img/zwiastun.jpg">
+        <video controls preload="none" playsinline poster="img/zwiastun_m.webp">
           <source src="zwiastun.mp4" type="video/mp4">
         </video>
       </div>
@@ -449,7 +450,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
 </section>
 
 <!-- NIGHT BANNER -->
-<section class="banner">
+<section class="banner" data-lz>
   <div class="bg"></div>
   <div class="wrap rv">
     <span class="kicker"><span class="en">When the sun goes down</span><span class="pl">Kiedy zajdzie słońce</span></span>
@@ -476,7 +477,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
       <button type="button" role="tab" aria-selected="true" data-tab="horde"><span class="en">The horde</span><span class="pl">Horda</span></button>
       <button type="button" role="tab" aria-selected="false" data-tab="boss"><span class="en">Bosses</span><span class="pl">Bossowie</span></button>
     </div>
-    <div class="beasts rail" id="beasts"></div>
+    <div class="beasts rail" id="beasts" data-lz></div>
     <div class="rail-hint" data-for="beasts"></div>
   </div>
 </section>
@@ -665,7 +666,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   <div class="wrap">
     <div class="foot">
       <div>
-        <img class="l" src="img/logo_800.webp" loading="lazy" alt="Crashwood" width="228" height="34">
+        <img class="l" src="img/logo_400.webp" loading="lazy" alt="Crashwood" width="228" height="34">
         <p style="margin:0;max-width:340px"><span class="en">An indie survival game made in Poland by Kamil Pęcherski and Maksymilian P.</span><span class="pl">Niezależna gra survivalowa tworzona w Polsce przez Kamila Pęcherskiego i Maksymiliana P.</span></p>
       </div>
       <div>
@@ -739,7 +740,7 @@ function renderBeasts(){
     const w=Math.round(fw*sc), h=Math.round(fh*sc);
     const tint=id==="chief"?"filter:hue-rotate(-40deg) saturate(1.5) drop-shadow(0 0 8px rgba(255,80,40,.5));":"";
     const card=el(`<div class="beast${isBoss?" boss":""}${boss===2?" mystery":""}" tabindex="0">
-      <div class="spr"><i style="width:${w}px;height:${h}px;background-image:url(img/wrogowie/${sheet});background-size:${w*n}px ${h}px;--end:-${w*n}px;animation-timing-function:steps(${n});${tint}"></i></div>
+      <div class="spr"><i style="width:${w}px;height:${h}px;--bg:url(img/wrogowie/${sheet});background-size:${w*n}px ${h}px;--end:-${w*n}px;animation-timing-function:steps(${n});${tint}"></i></div>
       <h3>${bi(nEn,nPl)}</h3><span class="wave">${bi(wEn,wPl)}</span><p>${bi(dEn,dPl)}</p></div>`);
     card.addEventListener("click",()=>card.classList.toggle("play"));
     box.appendChild(card);
@@ -749,7 +750,7 @@ function renderSurvivors(){
   const box=document.getElementById("survivors-grid");
   SURV.forEach(s=>{
     const [id,name,rEn,rPl,iEn,iPl,dEn,dPl]=s;
-    box.appendChild(el(`<div class="surv paper"><div class="ph"><img src="img/rozbitkowie/${id}.webp" alt="${name}" width="51" height="113"></div>
+    box.appendChild(el(`<div class="surv paper"><div class="ph"><img src="img/rozbitkowie/${id}.webp" alt="${name}" width="51" height="113" loading="lazy" decoding="async"></div>
       <h3>${name}</h3><div class="role">${bi(rEn,rPl)}</div><p class="item"><b>${bi(iEn,iPl)}</b>${bi(dEn,dPl)}</p></div>`));
   });
 }
@@ -797,6 +798,7 @@ renderBeasts(); renderSurvivors();
 const body=document.body, burger=document.getElementById("burger");
 function setMenu(open){body.classList.toggle("menu-open",open);burger.setAttribute("aria-expanded",open);const dr=document.getElementById("drawer");dr.setAttribute("aria-hidden",!open);dr.inert=!open;}
 burger.onclick=()=>setMenu(!body.classList.contains("menu-open"));
+document.getElementById("scrim").onclick=()=>setMenu(false); addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
 const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function smoothTo(y){
   // menu scroll is always animated (Windows "animations off" made it jump)
@@ -824,7 +826,12 @@ function spy(){
   if(innerHeight+scrollY>=document.body.scrollHeight-4)cur="#join";
   spyLinks.forEach(a=>a.classList.toggle("active",a.getAttribute("href")===cur));
 }
-addEventListener("scroll",spy,{passive:true}); spy();
+let spyQ=false;addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(()=>{spyQ=false;spy()})}},{passive:true}); addEventListener("load",()=>requestAnimationFrame(spy));
+// headline font after load (keeps first paint fast)
+addEventListener("load",()=>{if(!("FontFace" in window))return;[["/fonts/rubikdirt-a.woff2","U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192"],["/fonts/rubikdirt-pl.woff2","U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C"]].forEach(([u,r])=>{const f=new FontFace("Rubik Dirt",`url(${u}) format("woff2")`,{unicodeRange:r,display:"swap"});f.load().then(x=>document.fonts.add(x)).catch(()=>{})});});
+// lazy backgrounds
+(function(){const els=document.querySelectorAll("[data-lz]");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("lz"));return;}
+const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("lz");o.unobserve(e.target)}}),{rootMargin:"500px 0px"});els.forEach(e=>o.observe(e));})();
 
 // carousel dots
 function dots(id){
