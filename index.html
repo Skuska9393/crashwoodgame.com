@@ -22,9 +22,6 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/rubik-a.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/img/hero_oboz.webp" as="image" media="(min-width:901px)" fetchpriority="high">
-<link rel="preload" href="/img/hero_oboz_m.webp" as="image" media="(max-width:900px) and (orientation:landscape)" fetchpriority="high">
-<link rel="preload" href="/img/hero_oboz_p.webp" as="image" media="(max-width:900px) and (orientation:portrait)" fetchpriority="high">
 <link rel="alternate" hreflang="en" href="https://crashwoodgame.com/?lang=en">
 <link rel="alternate" hreflang="pl" href="https://crashwoodgame.com/?lang=pl">
 <link rel="alternate" hreflang="x-default" href="https://crashwoodgame.com/">
@@ -97,10 +94,10 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;background:var(--night)}
-@media (max-width:900px){.hero-bg{background-image:url(img/hero_oboz_m.webp)!important}}
-@media (max-width:900px) and (orientation:portrait){.hero-bg{background-image:url(img/hero_oboz_p.webp)!important;background-position:50% 50%!important}}
+@media (max-width:900px) and (orientation:portrait){.hero .hero-bg img{object-position:50% 50%}}
 @media (max-width:760px){.hero-bg{filter:brightness(1)!important}}
-.hero-bg{position:absolute;inset:-4%;background:url(img/hero_oboz.webp) 45% 45%/cover no-repeat;animation:kb 26s ease-in-out infinite alternate;will-change:transform;filter:brightness(1.3) saturate(1.1)}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:45% 45%;display:block}
+.hero-bg{position:absolute;inset:-4%;animation:kb 26s ease-in-out 2.5s infinite alternate;will-change:transform;filter:brightness(1.3) saturate(1.1)}
 @keyframes kb{from{transform:scale(1.02) translate(0,0)}to{transform:scale(1.1) translate(-1.5%,-1%)}}
 .hero::after{content:"";position:absolute;inset:0;background:
   radial-gradient(60% 45% at 50% 46%,rgba(10,8,6,.42) 0%,rgba(10,8,6,.08) 70%,rgba(10,8,6,.3) 100%),
@@ -316,7 +313,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   .gallery{grid-template-columns:repeat(2,1fr)}.gallery button:last-child{grid-column:span 2;aspect-ratio:16/9}
   .modes{grid-template-columns:1fr;gap:10px}
   .features{gap:10px}
-  .hero-bg{background-position:46% 50%}
+  .hero-bg img{object-position:46% 50%}
   .banner{min-height:auto}
   .banner::after{background:linear-gradient(180deg,var(--bg2) 0%,rgba(14,11,8,.78) 25%,rgba(14,11,8,.82) 75%,var(--bg2) 100%)}
   .stats{gap:22px}
@@ -372,7 +369,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
 
 <!-- HERO -->
 <header class="hero" id="top">
-  <div class="hero-bg" role="img" aria-label="Night camp under attack by a zombie horde"></div>
+  <div class="hero-bg"><picture><source media="(max-width:900px) and (orientation:portrait)" srcset="img/hero_oboz_p.webp"><source media="(max-width:900px)" srcset="img/hero_oboz_m.webp"><img src="img/hero_oboz.webp" alt="Night camp under attack by a zombie horde" width="3200" height="1600" fetchpriority="high" decoding="async"></picture></div>
   <div class="embers" id="embers" aria-hidden="true"></div>
   <div class="wrap">
     <h1 style="margin:0"><img class="logo" src="img/logo.webp" srcset="img/logo_400.webp 400w, img/logo_800.webp 800w, img/logo.webp 1100w" sizes="(max-width:820px) 92vw, 760px" alt="Crashwood" width="1100" height="164" fetchpriority="high"></h1>
@@ -786,8 +783,8 @@ document.getElementById("more").onclick=e=>{document.getElementById("log").class
 document.querySelectorAll("[data-join]").forEach(a=>a.href=JOIN_URL);
 
 const em=document.getElementById("embers");
-for(let i=0;i<22;i++){const s=document.createElement("i");s.style.left=(Math.random()*100)+"%";s.style.setProperty("--dx",(Math.random()*120-60)+"px");
-  s.style.animationDuration=(7+Math.random()*9)+"s";s.style.animationDelay=(-Math.random()*14)+"s";const z=2+Math.random()*3;s.style.width=s.style.height=z+"px";em.appendChild(s);}
+addEventListener("load",()=>setTimeout(()=>{for(let i=0;i<22;i++){const s=document.createElement("i");s.style.left=(Math.random()*100)+"%";s.style.setProperty("--dx",(Math.random()*120-60)+"px");
+  s.style.animationDuration=(7+Math.random()*9)+"s";s.style.animationDelay=(-Math.random()*14)+"s";const z=2+Math.random()*3;s.style.width=s.style.height=z+"px";em.appendChild(s);}},1200));
 
 const nav=document.getElementById("nav");
 const onScroll=()=>nav.classList.toggle("solid",scrollY>40); onScroll(); addEventListener("scroll",onScroll,{passive:true});
@@ -843,7 +840,7 @@ function dots(id){
     [...hint.children].forEach((d,i)=>d.classList.toggle("on",i===best));};
   rail.addEventListener("scroll",upd,{passive:true}); addEventListener("resize",upd); upd(); return upd;
 }
-const updBeasts=dots("beasts"); dots("survivors-grid");
+let updBeasts=null; addEventListener("load",()=>requestAnimationFrame(()=>{updBeasts=dots("beasts"); dots("survivors-grid");}));
 let saved=null; try{saved=localStorage.getItem("lang")}catch(e){}
 const q=new URLSearchParams(location.search).get("lang");
 setLang(q||saved||((navigator.language||"").toLowerCase().startsWith("pl")?"pl":"en"));
