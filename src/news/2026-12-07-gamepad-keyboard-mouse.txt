@@ -1,0 +1,50 @@
+slug: gamepad-keyboard-mouse
+date: 2026-12-07
+image: img/news/058_hud
+version: 0.58
+---en
+title: Play Crashwood with a gamepad, keyboard or mouse
+summary: Version 0.58 adds full gamepad support, mouse aiming, key remapping and a new, cleaner HUD when you play without a touch screen.
+
+Crashwood was built for touch screens, but many of you play on tablets with a controller or on phones with a keyboard and mouse. Version 0.58 makes both feel at home.
+
+## Gamepad
+
+Plug in or pair any controller and the game switches to it the moment you press a button. You move with the left stick and aim with the right one. The pad also works in every menu, in dialogues with survivors, inside the tent and in the tutorial. B always takes you back.
+
+## Keyboard and mouse
+
+Walk with W A S D, aim with the mouse and shoot with the left button. The right button is the action key, and the wheel or keys 1–6 switch weapons. In build mode the building follows your cursor.
+
+![The pause menu with every key you can change](img/news/058_klawisze)
+
+## Your own keys
+
+Every action can be moved to a different key or pad button in **Settings → Controls → Keys and pad**. If a key is already taken, the two actions simply swap.
+
+## A cleaner screen
+
+When you play with a pad or keyboard, the touch sticks and buttons disappear. Instead you get a weapon card in the bottom right corner, quick items on the left and a short legend of buttons at the bottom. Hints and the tutorial show the exact keys you are using, and everything switches live if you pick up the phone again.
+---pl
+title: Graj w Crashwood na padzie, klawiaturze i myszce
+summary: Wersja 0.58 to pełna obsługa pada, celowanie myszką, własne klawisze i nowy, czystszy ekran gry, gdy grasz bez dotyku.
+
+Crashwood powstał z myślą o ekranach dotykowych, ale wielu z Was gra na tabletach z padem albo na telefonie z klawiaturą i myszką. Wersja 0.58 sprawia, że jedno i drugie działa jak trzeba.
+
+## Pad
+
+Podłącz albo sparuj dowolny pad, a gra przełączy się na niego po pierwszym wciśnięciu przycisku. Lewą gałką chodzisz, prawą celujesz. Pad działa też we wszystkich menu, w rozmowach z rozbitkami, w namiocie i w samouczku. Przycisk B zawsze cofa.
+
+## Klawiatura i myszka
+
+Chodzisz klawiszami W A S D, celujesz myszką i strzelasz lewym przyciskiem. Prawy przycisk to akcja, a kółkiem albo klawiszami 1–6 zmieniasz broń. W trybie budowy budynek podąża za kursorem.
+
+![Menu pauzy ze wszystkimi klawiszami do zmiany](img/news/058_klawisze)
+
+## Własne klawisze
+
+Każdą akcję możesz przenieść na inny klawisz albo przycisk pada w **Ustawienia → Sterowanie → Klawisze i pad**. Jeśli klawisz jest już zajęty, dwie akcje po prostu się zamieniają.
+
+## Czystszy ekran
+
+Gdy grasz padem albo klawiaturą, znikają gałki i przyciski dotykowe. Zamiast nich masz kartę broni w prawym dolnym rogu, szybkie przedmioty po lewej i krótką legendę przycisków na dole. Podpowiedzi i samouczek pokazują dokładnie te klawisze, których używasz, a gdy znów weźmiesz telefon do ręki, wszystko przełącza się samo.

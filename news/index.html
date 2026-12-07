@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crashwood news</title>
+<meta name="description" content="News, devlogs and update notes from Crashwood, a survival game about holding a forest camp against waves of zombies.">
+<link rel="canonical" href="https://crashwoodgame.com/news/">
+<link rel="alternate" hreflang="en" href="https://crashwoodgame.com/news/">
+<link rel="alternate" hreflang="pl" href="https://crashwoodgame.com/pl/aktualnosci/">
+<link rel="alternate" hreflang="x-default" href="https://crashwoodgame.com/news/">
+<link rel="alternate" type="application/rss+xml" title="Crashwood news" href="https://crashwoodgame.com/feed.xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Crashwood news">
+<meta property="og:description" content="News, devlogs and update notes from Crashwood, a survival game about holding a forest camp against waves of zombies.">
+<meta property="og:image" content="https://crashwoodgame.com/img/og.jpg">
+<meta property="og:url" content="https://crashwoodgame.com/news/">
+<meta property="og:site_name" content="Crashwood">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#120f0b">
+<link rel="icon" href="/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/fonts/rubik-a.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
+@font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+:root{--bg:#15110c;--bg2:#1c1710;--line:#3b2f20;--fg:#f4ecdc;--muted:#bcae94;--acc:#f6a33a;--acc2:#ffcf6b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.65 Rubik,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--acc2)}
+img{max-width:100%;height:auto;display:block}
+.top{position:sticky;top:0;z-index:5;background:rgba(14,12,9,.94);border-bottom:1px solid var(--line)}
+.top .in{max-width:1000px;margin:0 auto;padding:0 16px;height:58px;display:flex;align-items:center;gap:14px}
+.top .logo img{height:24px;width:auto}
+.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.top nav a{color:var(--fg);text-decoration:none;font-weight:500;font-size:.92rem;padding:6px 10px;border-radius:8px}
+.top nav a:hover{background:rgba(255,255,255,.07)}
+.top nav .lang{border:1px solid var(--line);font-weight:700}
+main{max-width:760px;margin:0 auto;padding:28px 16px 40px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;color:var(--muted);font-size:.9rem}
+.badge{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--acc);color:#1d1206;border-radius:6px;padding:2px 8px}
+h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.15;margin:.3em 0 .4em;font-weight:800}
+.lead{font-size:1.12rem;color:#e3d6bd;margin:0 0 22px}
+.hero{border-radius:14px;overflow:hidden;border:1px solid var(--line);margin:0 0 26px;background:var(--bg2)}
+article h2{font-size:1.4rem;line-height:1.25;margin:1.8em 0 .5em;color:var(--acc2);font-weight:800}
+article p,article li{color:#e2d6c0}
+figure{margin:26px 0}
+figure img{border-radius:12px;border:1px solid var(--line)}
+figcaption{color:var(--muted);font-size:.88rem;margin-top:8px;text-align:center}
+.cta{margin:40px 0 0;padding:22px;border:1px solid var(--line);border-radius:14px;background:var(--bg2);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between}
+.cta b{font-size:1.1rem}
+.btn{display:inline-block;background:#4a7a25;color:#fff;font-weight:800;text-decoration:none;padding:10px 18px;border-radius:10px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.list{display:grid;gap:22px;margin-top:24px}
+.card{display:grid;grid-template-columns:240px 1fr;gap:18px;text-decoration:none;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.card:hover{border-color:#5a4730}
+.card img{width:100%;height:100%;object-fit:cover;aspect-ratio:16/9}
+.card .tx{padding:14px 16px 16px 0}
+.card h2{margin:.2em 0 .3em;font-size:1.25rem;line-height:1.25;color:var(--acc2)}
+.card p{margin:0;color:#d9ccb3;font-size:.97rem}
+@media (max-width:640px){.card{grid-template-columns:1fr}.card .tx{padding:0 16px 16px}.top nav .all{display:none}}
+footer{max-width:760px;margin:0 auto;padding:0 16px 40px;color:var(--muted);font-size:.88rem}
+</style>
+</head>
+<body>
+<header class="top"><div class="in">
+<a class="logo" href="/"><img src="/img/logo_300.webp" alt="Crashwood" width="174" height="26"></a>
+<nav><a class="all" href="/news/">All news</a><a href="/">Back to the game</a><a class="lang" href="/pl/aktualnosci/" hreflang="pl" lang="pl">PL</a></nav>
+</div></header>
+<main><h1>Crashwood news</h1><p class="lead">News, devlogs and update notes from Crashwood, a survival game about holding a forest camp against waves of zombies.</p><div class="list"><a class="card" href="/news/gamepad-keyboard-mouse/"><img src="/img/news/058_hud_1200.webp" srcset="/img/news/058_hud_640.webp 640w, /img/news/058_hud_1200.webp 1200w" sizes="(max-width:640px) 100vw, 240px" width="1200" height="554" alt="" loading="lazy" decoding="async"><div class="tx"><div class="meta"><time datetime="2026-12-07">December 7, 2026</time></div><h2>Play Crashwood with a gamepad, keyboard or mouse</h2><p>Version 0.58 adds full gamepad support, mouse aiming, key remapping and a new, cleaner HUD when you play without a touch screen.</p></div></a><a class="card" href="/news/crashwood-has-a-home/"><img src="/img/news/strona_1200.webp" srcset="/img/news/strona_640.webp 640w, /img/news/strona_1200.webp 1200w" sizes="(max-width:640px) 100vw, 240px" width="1200" height="600" alt="" loading="lazy" decoding="async"><div class="tx"><div class="meta"><time datetime="2026-12-04">December 4, 2026</time></div><h2>Crashwood has a home on the web</h2><p>The game now has its own site with the trailer, the bestiary, the survivors and patch notes. Here is what we are working on before the closed test.</p></div></a></div></main>
+<footer>&copy; 2026 Crashwood &middot; <a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a> &middot; <a href="/privacy/index.html">Privacy</a></footer>
+</body>
+</html>

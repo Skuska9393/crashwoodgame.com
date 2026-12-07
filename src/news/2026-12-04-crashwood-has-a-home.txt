@@ -1,0 +1,33 @@
+slug: crashwood-has-a-home
+date: 2026-12-04
+image: img/news/strona
+---en
+title: Crashwood has a home on the web
+summary: The game now has its own site with the trailer, the bestiary, the survivors and patch notes. Here is what we are working on before the closed test.
+
+Crashwood finally has its own place on the internet: **crashwoodgame.com**. You will find the trailer, screenshots, every monster from the bestiary, the eight survivors you can meet in the forest and the full list of changes.
+
+## Where the game is now
+
+Crashwood is a survival game for Android. Your plane goes down over a dark forest, you pitch a tent from your backpack and you have to hold your camp against waves of the undead. Between waves you explore, chop trees, hunt, fish and look for other survivors who join your camp.
+
+The game already has 100 waves, a day and night cycle, weather, caves with bosses, expeditions with a persistent camp, a Hardcore mode and two-player co-op over Wi-Fi.
+
+## What comes next
+
+We are preparing a closed test on Google Play. If you want to play before everyone else, use the **Join the beta** button on the home page. We will post every bigger update here.
+---pl
+title: Crashwood ma swoją stronę
+summary: Gra ma już własną stronę ze zwiastunem, bestiariuszem, rozbitkami i dziennikiem zmian. Oto nad czym pracujemy przed testami zamkniętymi.
+
+Crashwood ma wreszcie swoje miejsce w sieci: **crashwoodgame.com**. Znajdziesz tu zwiastun, zrzuty ekranu, wszystkie potwory z bestiariusza, ośmiu rozbitków, których spotkasz w lesie, i pełną listę zmian.
+
+## Gdzie jest teraz gra
+
+Crashwood to gra survivalowa na Androida. Twój samolot spada nad ciemnym lasem, rozbijasz namiot z plecaka i musisz obronić obóz przed falami nieumarłych. Między falami zwiedzasz las, ścinasz drzewa, polujesz, łowisz ryby i szukasz innych rozbitków, którzy dołączają do obozu.
+
+Gra ma już 100 fal, cykl dnia i nocy, pogodę, jaskinie z bossami, wyprawy ze stałym obozem, tryb Hardcore i grę we dwoje przez Wi-Fi.
+
+## Co dalej
+
+Przygotowujemy testy zamknięte w Google Play. Jeśli chcesz zagrać przed innymi, kliknij **Dołącz do testów** na stronie głównej. Każdą większą aktualizację opiszemy właśnie tutaj.

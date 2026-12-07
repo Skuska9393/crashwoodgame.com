@@ -219,6 +219,16 @@ h2 em{font-style:normal;color:var(--acc2)}
 .mode h3{font-family:"Rubik Dirt",sans-serif;font-weight:400;font-size:1.35rem;margin:0 0 6px;color:var(--acc2)}
 .mode p{margin:0;color:var(--muted);font-size:.95rem}
 
+/* news */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),360px));justify-content:center;gap:22px}
+.news-grid .card{display:flex;flex-direction:column;text-decoration:none;color:inherit;background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:transform .2s,border-color .2s}
+.news-grid .card:hover{transform:translateY(-3px);border-color:#5a4730}
+.news-grid .card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.news-grid .tx{padding:14px 18px 18px}
+.news-grid .meta{color:var(--muted);font-size:.85rem}
+.news-grid h2{font-family:Rubik,sans-serif;font-weight:800;font-size:1.2rem;line-height:1.25;margin:.25em 0 .35em;color:var(--acc2);text-shadow:none}
+.news-grid p{margin:0;color:#d9ccb3;font-size:.96rem}
+.news-all{margin:30px 0 0}
 /* changelog */
 .log{position:relative;max-width:820px;margin:0 auto}
 .log::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:3px;background:linear-gradient(var(--acc),#5a4529 40%,transparent)}
@@ -349,6 +359,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
     <a href="#bestiary"><span class="en">Bestiary</span><span class="pl">Bestiariusz</span></a>
     <a href="#survivors"><span class="en">Survivors</span><span class="pl">Rozbitkowie</span></a>
     <a href="#gallery"><span class="en">Gallery</span><span class="pl">Galeria</span></a>
+    <a href="#news"><span class="en">News</span><span class="pl">Aktualności</span></a>
     <a href="#updates"><span class="en">Updates</span><span class="pl">Aktualizacje</span></a>
     <a href="#join"><span class="en">Beta</span><span class="pl">Testy</span></a>
   </div>
@@ -365,6 +376,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   <a href="#bestiary"><span class="en">Bestiary</span><span class="pl">Bestiariusz</span></a>
   <a href="#survivors"><span class="en">Survivors</span><span class="pl">Rozbitkowie</span></a>
   <a href="#gallery"><span class="en">Gallery</span><span class="pl">Galeria</span></a>
+  <a href="#news"><span class="en">News</span><span class="pl">Aktualności</span></a>
   <a href="#updates"><span class="en">Updates</span><span class="pl">Aktualizacje</span></a>
   <a href="#join"><span class="en">Beta</span><span class="pl">Testy</span></a>
   <a class="btn" data-join href="#join"><span class="en">Join the beta</span><span class="pl">Dołącz do testów</span></a>
@@ -523,6 +535,20 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   </div>
 </section>
 
+<!-- NEWS:START -->
+<section id="news">
+  <div class="wrap">
+    <div class="center rv">
+      <span class="kicker"><span class="en">News</span><span class="pl">Aktualności</span></span>
+      <h2><span class="en">From the <em>camp</em></span><span class="pl">Wieści z <em>obozu</em></span></h2>
+      <p class="lead"><span class="en">Devlogs and bigger updates, in more detail than the patch notes.</span><span class="pl">Dzienniki twórcy i większe aktualizacje, opisane dokładniej niż w dzienniku zmian.</span></p>
+    </div>
+    <div class="en"><div class="news-grid"><a class="card" href="/news/gamepad-keyboard-mouse/"><img src="/img/news/058_hud_1200.webp" srcset="/img/news/058_hud_640.webp 640w, /img/news/058_hud_1200.webp 1200w" sizes="(max-width:700px) 100vw, 360px" width="1200" height="554" alt="" loading="lazy" decoding="async"><div class="tx"><div class="meta"><time datetime="2026-12-07">December 7, 2026</time></div><h2>Play Crashwood with a gamepad, keyboard or mouse</h2><p>Version 0.58 adds full gamepad support, mouse aiming, key remapping and a new, cleaner HUD when you play without a touch screen.</p></div></a><a class="card" href="/news/crashwood-has-a-home/"><img src="/img/news/strona_1200.webp" srcset="/img/news/strona_640.webp 640w, /img/news/strona_1200.webp 1200w" sizes="(max-width:700px) 100vw, 360px" width="1200" height="600" alt="" loading="lazy" decoding="async"><div class="tx"><div class="meta"><time datetime="2026-12-04">December 4, 2026</time></div><h2>Crashwood has a home on the web</h2><p>The game now has its own site with the trailer, the bestiary, the survivors and patch notes. Here is what we are working on before the closed test.</p></div></a></div><p class="center news-all"><a class="btn brown" href="/news/">All news</a></p></div>
+    <div class="pl"><div class="news-grid"><a class="card" href="/pl/aktualnosci/gamepad-keyboard-mouse/"><img src="/img/news/058_hud_1200.webp" srcset="/img/news/058_hud_640.webp 640w, /img/news/058_hud_1200.webp 1200w" sizes="(max-width:700px) 100vw, 360px" width="1200" height="554" alt="" loading="lazy" decoding="async"><div class="tx"><div class="meta"><time datetime="2026-12-07">7 grudnia 2026</time></div><h2>Graj w Crashwood na padzie, klawiaturze i myszce</h2><p>Wersja 0.58 to pełna obsługa pada, celowanie myszką, własne klawisze i nowy, czystszy ekran gry, gdy grasz bez dotyku.</p></div></a><a class="card" href="/pl/aktualnosci/crashwood-has-a-home/"><img src="/img/news/strona_1200.webp" srcset="/img/news/strona_640.webp 640w, /img/news/strona_1200.webp 1200w" sizes="(max-width:700px) 100vw, 360px" width="1200" height="600" alt="" loading="lazy" decoding="async"><div class="tx"><div class="meta"><time datetime="2026-12-04">4 grudnia 2026</time></div><h2>Crashwood ma swoją stronę</h2><p>Gra ma już własną stronę ze zwiastunem, bestiariuszem, rozbitkami i dziennikiem zmian. Oto nad czym pracujemy przed testami zamkniętymi.</p></div></a></div><p class="center news-all"><a class="btn brown" href="/pl/aktualnosci/">Wszystkie aktualności</a></p></div>
+  </div>
+</section>
+<!-- NEWS:END -->
+
 <!-- CHANGELOG -->
 <section id="updates" class="alt">
   <div class="wrap">
@@ -533,7 +559,17 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
     </div>
     <div class="log collapsed" id="log">
       <article class="rel latest">
-        <header><span class="v">0.57</span><time datetime="2026-12-02"><span class="en">Dec 2, 2026</span><span class="pl">2 grudnia 2026</span></time><span class="badge">Beta</span></header>
+        <header><span class="v">0.58</span><time datetime="2026-12-05"><span class="en">Dec 5, 2026</span><span class="pl">5 grudnia 2026</span></time><span class="badge">Beta</span></header>
+        <h3><span class="en">Gamepad, keyboard and mouse</span><span class="pl">Pad, klawiatura i myszka</span></h3>
+        <ul>
+          <li><span class="en">Full gamepad support, including menus, dialogues, the tent and the tutorial.</span><span class="pl">Pełna obsługa pada, także w menu, rozmowach, namiocie i samouczku.</span></li>
+          <li><span class="en">Keyboard and mouse: aim and shoot with the mouse, switch weapons with the wheel or keys 1–6.</span><span class="pl">Klawiatura i myszka: celujesz i strzelasz myszką, broń zmieniasz kółkiem albo klawiszami 1–6.</span></li>
+          <li><span class="en">Remap every key and pad button in Settings → Controls.</span><span class="pl">Każdy klawisz i przycisk pada można przypisać od nowa w Ustawienia → Sterowanie.</span></li>
+          <li><span class="en">A new HUD for pad and keyboard: weapon card, quick items and a button legend, with hints that show the right keys.</span><span class="pl">Nowy ekran gry dla pada i klawiatury: karta broni, szybkie przedmioty i legenda przycisków, a podpowiedzi pokazują właściwe klawisze.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.57</span><time datetime="2026-12-02"><span class="en">Dec 2, 2026</span><span class="pl">2 grudnia 2026</span></time></header>
         <h3><span class="en">Smooth on budget phones</span><span class="pl">Płynnie na tanich telefonach</span></h3>
         <ul>
           <li><span class="en">New MINIMAL graphics mode for older and cheaper phones.</span><span class="pl">Nowy tryb grafiki MINIMALNA dla starszych i tańszych telefonów.</span></li>
