@@ -208,7 +208,7 @@ def build_post(post, lang):
     badge = f'<span class="badge">{L["ver"]} {post["version"]}</span>' if post.get("version") else ""
     hero = f'<div class="hero">{picture(img, P["title"], "(max-width:760px) 100vw, 728px", eager=True)}</div>' if img else ""
     ld = json.dumps({"@context": "https://schema.org", "@type": "BlogPosting", "headline": P["title"],
-                     "description": P["summary"], "datePublished": post["date"].isoformat(),
+                     "description": P["summary"], "datePublished": post["date"].isoformat() + "T12:00:00+01:00",
                      "inLanguage": lang, "mainEntityOfPage": canon,
                      "image": f"{SITE}/{img}_1200.webp" if img else f"{SITE}/img/og.jpg",
                      "author": {"@type": "Organization", "name": "Crashwood"},
