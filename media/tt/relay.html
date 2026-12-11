@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
-<script>
-(async()=>{const n=new URLSearchParams(location.search).get('f');const r=await fetch('/media/tt/'+n);const out={};out[n]=await r.arrayBuffer();
-const T=window.opener||(window.parent!==window?window.parent:null);if(T){T.postMessage({crashwoodRelay:out},'https://www.tiktok.com',[out[n]]);document.body.append(' sent '+out[n].byteLength);}else{document.body.append(' no opener');}})();
-</script>
