@@ -22,6 +22,7 @@
 <link rel="icon" href="/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/rubik-a.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/dirthero-a.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="alternate" hreflang="en" href="https://crashwoodgame.com/?lang=en">
 <link rel="alternate" hreflang="pl" href="https://crashwoodgame.com/?lang=pl">
 <link rel="alternate" hreflang="x-default" href="https://crashwoodgame.com/">
@@ -31,6 +32,8 @@
 <style>
 @font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
 @font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
+@font-face{font-family:"Dirt Hero";font-display:block;src:url(/fonts/dirthero-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
+@font-face{font-family:"Dirt Hero";font-display:block;src:url(/fonts/dirthero-pl.woff2) format("woff2");unicode-range:U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C}
 :root{
   --night:#0e0c09;--bg:#15110c;--bg2:#1c1710;--line:#3b2f20;
   --fg:#f4ecdc;--muted:#bcae94;--paper:#e9dcb8;--ink:#3a2a18;
@@ -83,7 +86,7 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
 
 /* ---------- wood button (game GUI texture) ---------- */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;cursor:pointer;
-  font-family:"Rubik Dirt",Rubik,sans-serif;font-size:1.25rem;letter-spacing:.03em;color:#fff;
+  font-family:"Rubik Dirt","Dirt Hero",Rubik,sans-serif;font-size:1.25rem;letter-spacing:.03em;color:#fff;
   padding:4px 16px 6px;border:solid transparent;border-width:14px 18px 20px;border-image:url(img/ui/btn_green.webp) 40 46 52 fill / 14px 18px 20px stretch;
   text-shadow:0 2px 0 rgba(0,0,0,.45);transition:transform .12s,filter .12s;min-height:72px}
 .btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
@@ -105,21 +108,21 @@ html[lang=pl] .en,html[lang=en] .pl{display:none!important}
 .hero .wrap{position:relative;z-index:3;text-align:center;padding-top:90px;padding-bottom:130px;width:100%}
 .hero .logo{width:min(760px,92%);height:auto;margin:0 auto;filter:drop-shadow(0 10px 30px rgba(0,0,0,.7));}
 @keyframes drop{from{transform:translateY(-24px) scale(.96)}to{transform:none}}
-.hero .sub-title{font-family:"Rubik Dirt",Rubik,sans-serif;color:var(--acc2);font-size:clamp(1.1rem,3vw,1.6rem);margin:6px 0 0;text-shadow:0 3px 12px rgba(0,0,0,.9);letter-spacing:.08em}
+.hero .sub-title{font-family:"Rubik Dirt","Dirt Hero",Rubik,sans-serif;color:var(--acc2);font-size:clamp(1.1rem,3vw,1.6rem);margin:6px 0 0;text-shadow:0 3px 12px rgba(0,0,0,.9);letter-spacing:.08em}
 .hero .tag{font-size:clamp(1.05rem,2.4vw,1.3rem);max-width:660px;margin:18px auto 0;text-shadow:0 2px 12px rgba(0,0,0,.95)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:30px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:22px}
-.chip{background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:5px 13px;font-size:.86rem;font-weight:500;backdrop-filter:blur(4px)}
-.walker{position:absolute;bottom:30px;left:0;z-index:4;width:72px;height:96px;overflow:hidden;animation:cross 28s linear infinite;pointer-events:none;will-change:transform}
-.walker i{display:block;width:576px;height:96px;background:0 0/576px 96px no-repeat;animation:walk .8s steps(8) infinite;will-change:transform}
-@keyframes walk{to{transform:translateX(-576px)}}
-@keyframes cross{from{transform:translateX(-120px)}to{transform:translateX(calc(100vw + 40px))}}
+.chip{display:inline-flex;align-items:center;gap:7px;padding:6px 13px 6px 8px;border-radius:9px;font-size:.86rem;font-weight:600;color:#f6ead2;letter-spacing:.01em;background:linear-gradient(180deg,rgba(74,52,30,.92),rgba(38,26,15,.92));border:1px solid rgba(160,112,58,.75);box-shadow:inset 0 1px 0 rgba(255,214,150,.22),inset 0 -2px 0 rgba(0,0,0,.35),0 4px 10px rgba(0,0,0,.45);text-shadow:0 1px 0 rgba(0,0,0,.6)}
+.chip svg{width:18px;height:18px;flex:none;padding:3px;border-radius:6px;background:rgba(246,163,58,.16);fill:var(--acc2)}
+.scene{position:absolute;left:0;bottom:18px;width:100%;height:116px;z-index:4;pointer-events:none}
+.scene i{position:absolute;top:0;left:0;display:none;background:no-repeat 0 0;will-change:transform,background-position}
+.scene .so{width:112px;height:92px;z-index:3}.scene .ze{width:80px;height:90px;z-index:2}.scene .fx{width:440px;height:116px;z-index:3}
+.scene .co{width:180px;height:88px;top:28px;z-index:1;transition:opacity 1.5s}
 .embers{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 .embers i{position:absolute;bottom:-10px;width:4px;height:4px;border-radius:50%;background:#ffb347;box-shadow:0 0 8px 2px rgba(255,150,40,.7);opacity:0;animation:ember linear infinite}
 @keyframes ember{0%{opacity:0;transform:translate(0,0)}10%{opacity:.9}100%{opacity:0;transform:translate(var(--dx),-85vh)}}
-html.anim .walker i{background-image:url(img/rozbitkowie/gracz_walk.webp)}
-html:not(.anim) .hero-bg,html:not(.anim) .walker,html:not(.anim) .walker i,html:not(.anim) .scroll-hint{animation-play-state:paused}
-html:not(.anim) .walker,html:not(.anim) .embers{visibility:hidden}
+html:not(.anim) .hero-bg,html:not(.anim) .scroll-hint{animation-play-state:paused}
+html:not(.anim) .scene,html:not(.anim) .embers{visibility:hidden}
 .scroll-hint{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);z-index:4;color:var(--muted);font-size:.8rem;text-decoration:none;animation:bob 2s ease-in-out infinite}
 @keyframes bob{50%{transform:translate(-50%,6px)}}
 
@@ -303,7 +306,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   .hero .wrap{padding-top:96px;padding-bottom:120px}
   .hero .ctas{flex-direction:column;align-items:center;gap:10px}
   .hero .ctas .btn{width:auto!important;min-width:250px;font-size:1.1rem;min-height:64px}
-  .chips{gap:6px}.chip{font-size:.78rem;padding:4px 10px}
+  .chips{gap:6px}.chip{font-size:.78rem;padding:4px 10px 4px 6px;gap:5px}.chip svg{width:16px;height:16px}
   .feat{display:grid;grid-template-columns:56px 1fr;column-gap:14px;padding:16px}
   .feat .ic{width:56px;height:56px;margin:0;grid-row:span 2}
   .feat .ic img{width:32px;height:32px}
@@ -339,13 +342,13 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
   .hero .ctas{flex-direction:row;margin-top:16px}
   .hero .ctas .btn{min-width:0;min-height:58px;font-size:1rem}
   .chips{display:none}
-  .walker{display:none}
+  .scene{display:none}
   .drawer a{font-size:1.3rem;padding:4px 14px}
 }
 @media (prefers-reduced-motion:reduce){
   *{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
-  .walker{display:none}
+  .scene{display:none}
 }
 </style>
 </head>
@@ -404,13 +407,13 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
       </a>
     </div>
     <div class="chips">
-      <span class="chip"><span class="en">Free to play</span><span class="pl">Za darmo</span></span>
-      <span class="chip"><span class="en">Plays offline</span><span class="pl">Działa offline</span></span>
-      <span class="chip"><span class="en">2-player Wi-Fi co-op</span><span class="pl">Kooperacja przez Wi-Fi</span></span>
-      <span class="chip"><span class="en">6 languages</span><span class="pl">6 języków</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2A3 3 0 0 0 12 4.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v7a2 2 0 0 0 2 2h4v-9h2v9h4a2 2 0 0 0 2-2v-7h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zM9 7a1 1 0 1 1 1-1v1H9zm6 0h-1V6a1 1 0 1 1 1 1z"/></svg><span class="en">Free to play</span><span class="pl">Za darmo</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/></svg><span class="en">Plays offline</span><span class="pl">Działa offline</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm8 0a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM8 13c-3.3 0-6 1.8-6 4v3h12v-3c0-2.2-2.7-4-6-4zm8 0c-.6 0-1.2.1-1.8.2A5 5 0 0 1 16 17v3h6v-3c0-2.2-2.7-4-6-4z"/></svg><span class="en">2-player Wi-Fi co-op</span><span class="pl">Kooperacja przez Wi-Fi</span></span>
+      <span class="chip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm6.9 6h-2.8a15 15 0 0 0-1.3-3.6A8 8 0 0 1 18.9 8zM12 4c.8 1.2 1.5 2.5 1.9 4h-3.8c.4-1.5 1.1-2.8 1.9-4zM4.3 14a8 8 0 0 1 0-4h3.4a16 16 0 0 0 0 4H4.3zm.8 2h2.8c.3 1.3.8 2.5 1.3 3.6A8 8 0 0 1 5.1 16zm2.8-8H5.1a8 8 0 0 1 4.1-3.6C8.7 5.5 8.2 6.7 7.9 8zM12 20c-.8-1.2-1.5-2.5-1.9-4h3.8c-.4 1.5-1.1 2.8-1.9 4zm2.3-6H9.7a14 14 0 0 1 0-4h4.6a14 14 0 0 1 0 4zm.5 5.6c.5-1.1 1-2.3 1.3-3.6h2.8a8 8 0 0 1-4.1 3.6zm1.5-5.6a16 16 0 0 0 0-4h3.4a8 8 0 0 1 0 4h-3.4z"/></svg><span class="en">6 languages</span><span class="pl">6 języków</span></span>
     </div>
   </div>
-  <div class="walker" aria-hidden="true"><i></i></div>
+  <div class="scene" aria-hidden="true"><i class="co"></i><i class="ze"></i><i class="so"></i><i class="fx"></i></div>
   <a class="scroll-hint" href="#story" aria-label="Scroll">▼</a>
 </header>
 <main>
@@ -881,9 +884,31 @@ function spy(){
 let spyQ=false;addEventListener("scroll",()=>{if(!spyQ){spyQ=true;requestAnimationFrame(()=>{spyQ=false;spy()})}},{passive:true}); addEventListener("load",()=>requestAnimationFrame(spy));
 // headline font after load (keeps first paint fast)
 function onUser(fn){const E=["pointermove","pointerdown","touchstart","scroll","keydown","wheel"],h=e=>{if(e.type=="pointermove"&&!(e.movementX||e.movementY))return;if(e.type=="scroll"&&!scrollY)return;E.forEach(t=>removeEventListener(t,h));fn()};E.forEach(t=>addEventListener(t,h,{passive:true}))}
-(function(){let done=0;const go=()=>{if(done++)return;if(!("FontFace" in window))return;[["/fonts/rubikdirt-a.woff2","U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192"],["/fonts/rubikdirt-pl.woff2","U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C"]].forEach(([u,r])=>{const f=new FontFace("Rubik Dirt",`url(${u}) format("woff2")`,{unicodeRange:r,display:"swap"});f.load().then(x=>document.fonts.add(x)).catch(()=>{})})};const ap=()=>setTimeout(go,1000);document.readyState=="complete"?ap():addEventListener("load",ap);onUser(go)})();
+(function(){let done=0;const go=()=>{if(done++)return;if(!("FontFace" in window))return;[["/fonts/rubikdirt2-a.woff2","U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192"],["/fonts/rubikdirt2-pl.woff2","U+0104-0107,U+0118-0119,U+0141-0144,U+015A-015B,U+0179-017C"]].forEach(([u,r])=>{const f=new FontFace("Rubik Dirt",`url(${u}) format("woff2")`,{unicodeRange:r,display:"swap"});f.load().then(x=>document.fonts.add(x)).catch(()=>{})})};const ap=()=>setTimeout(go,1000);document.readyState=="complete"?ap():addEventListener("load",ap);onUser(go)})();
 // decorative motion starts on first interaction (or after a few seconds)
-(function(){const go=()=>document.documentElement.classList.add("anim");onUser(go)})();
+(function(){const go=()=>{document.documentElement.classList.add("anim");scene()};onUser(go)})();
+// hero scene: soldier walks, meets a zombie, shoots it, walks on (frames rendered from the game)
+function scene(){const el=document.querySelector(".scene");if(!el||reduce||!el.offsetWidth)return;
+const q=c=>el.querySelector(c),so=q(".so"),ze=q(".ze"),fx=q(".fx"),co=q(".co"),U="/img/scena/";
+so.style.backgroundImage=`url(${U}s_walk.webp)`;ze.style.backgroundImage=`url(${U}z_walk.webp)`;fx.style.backgroundImage=`url(${U}fight.webp)`;co.style.backgroundImage=`url(${U}corpse.webp)`;
+new Image().src=U+"s_idle.webp";
+const K=.8,FPS=30*K,VS=138*K,VZ=190*K,GAP=196;let st,sx,zx,zt,ft,t,wait,last=0,run=1,raf=0;
+const pos=(e,x)=>e.style.transform=`translate3d(${x|0}px,0,0)`,fr=(e,n,w)=>e.style.backgroundPosition=`${-n*w}px 0`,show=(e,v)=>e.style.display=v?"block":"none";
+function reset(){st="walk";sx=-130;zx=null;t=0;wait=0;show(so,1);show(ze,0);show(fx,0);co.style.opacity=1;show(co,0)}
+function tick(now){raf=0;const dt=Math.min(.05,(now-(last||now))/1000);last=now;if(!run)return;const W=el.offsetWidth;t+=dt;
+if(st=="walk"||st=="out"){sx+=VS*dt;so.style.backgroundImage=`url(${U}s_walk.webp)`;fr(so,Math.floor(t*FPS)%7,112)}
+if(st=="aim"){so.style.backgroundImage=`url(${U}s_idle.webp)`;fr(so,Math.floor(t*FPS/2)%8,112)}
+pos(so,sx);
+if(st=="walk"&&zx==null&&sx>W*.15){zx=W+10;zt=0;show(ze,1)}
+if(zx!=null&&(st=="walk"||st=="aim")){zx-=VZ*dt;zt+=dt;pos(ze,zx);fr(ze,Math.floor(zt*FPS)%18,80);
+ if(st=="walk"&&zx-sx<340)st="aim";
+ if(zx-sx<=GAP){st="fight";ft=0;show(so,0);show(ze,0);pos(fx,sx-30);fr(fx,0,440);show(fx,1)}}
+if(st=="fight"){ft+=dt;const n=Math.floor(ft*FPS);if(n<28)fr(fx,n,440);else{show(fx,0);pos(co,sx+120);show(co,1);show(so,1);st="out";wait=0}}
+if(st=="out"){wait+=dt;if(wait>3)co.style.opacity=0;if(sx>W+20){st="pause";wait=0;show(so,0)}}
+if(st=="pause"){wait+=dt;if(wait>2.5)reset()}
+raf=requestAnimationFrame(tick)}
+const set=v=>{run=v&&!document.hidden;if(run&&!raf){last=0;raf=requestAnimationFrame(tick)}};
+reset();let vis=1;new IntersectionObserver(e=>{vis=e[0].isIntersecting;set(vis)}).observe(el);document.addEventListener("visibilitychange",()=>set(vis));set(1)}
 // lazy backgrounds
 (function(){const els=document.querySelectorAll("[data-lz]");if(!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("lz"));return;}
 const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("lz");o.unobserve(e.target)}}),{rootMargin:"500px 0px"});els.forEach(e=>o.observe(e));})();
