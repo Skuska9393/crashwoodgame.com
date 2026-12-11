@@ -1,0 +1,58 @@
+slug: winter-update
+date: 2026-12-11
+image: img/news/070_zima
+version: 0.70
+---en
+title: Winter update: snow, gifts and Santa zombies
+summary: A seasonal winter event, weekly challenges, Google Play Games with cloud saves, Google TV support and a cleaner game screen.
+
+The forest is covered in snow. This update brings the first seasonal event to Crashwood, plus several things many of you asked for.
+
+## Winter event
+
+Until January 6 the forest looks and plays a little differently. Snow falls over the camp, gift crates appear in the woods during breaks, and some zombies show up in Santa hats. Finish the three event tasks to unlock a special reward for your soldier.
+
+![The main menu during the winter event](img/news/070_menu)
+
+## Weekly challenges and new rewards
+
+Every Monday you get three new challenges. Completing them, and the game's toughest feats, unlocks camp flags, weapon skins and new outfits in the soldier creator.
+
+## Google Play Games and cloud saves
+
+Crashwood now has 25 achievements and two leaderboards in Google Play Games. Your progress is also saved in the cloud, so it comes with you when you switch phones.
+
+## Big screen
+
+You can now play on Google TV and Android TV with the remote or a gamepad. The game screen is cleaner on every device and the smallest text is larger and easier to read.
+
+## Fairer difficulty
+
+We let a bot play thousands of games to tune the balance. The second and third expeditions are easier, the waves ramp up more smoothly, and zombie dogs now arrive from wave 7.
+---pl
+title: Zimowa aktualizacja: śnieg, prezenty i zombie Mikołaje
+summary: Zimowe wydarzenie, wyzwania tygodnia, Google Play Games z zapisem w chmurze, gra na Google TV i czystszy ekran gry.
+
+Las przysypał śnieg. Ta aktualizacja to pierwsze wydarzenie sezonowe w Crashwood i kilka rzeczy, o które prosiliście.
+
+## Zimowe wydarzenie
+
+Do 6 stycznia las wygląda i działa trochę inaczej. Nad obozem pada śnieg, w przerwach między falami w lesie pojawiają się prezenty, a część zombie przychodzi w czapkach Mikołaja. Wykonaj trzy zadania wydarzenia, a odblokujesz specjalną nagrodę dla żołnierza.
+
+![Menu gry podczas zimowego wydarzenia](img/news/070_menu)
+
+## Wyzwania tygodnia i nowe nagrody
+
+W każdy poniedziałek czekają trzy nowe wyzwania. Za nie i za najtrudniejsze wyczyny w grze odblokujesz flagi obozu, malowania broni i nowe stroje w kreatorze żołnierza.
+
+## Google Play Games i zapis w chmurze
+
+Crashwood ma teraz 25 osiągnięć i dwa rankingi w Google Play Games. Postęp zapisuje się też w chmurze, więc przechodzi z Tobą na nowy telefon.
+
+## Duży ekran
+
+W grę zagrasz teraz na Google TV i Android TV, pilotem albo padem. Ekran gry jest czystszy na każdym urządzeniu, a najmniejsze napisy są większe i czytelniejsze.
+
+## Uczciwszy poziom trudności
+
+Pozwoliliśmy botowi rozegrać tysiące gier, żeby dopracować balans. Druga i trzecia wyprawa są łatwiejsze, fale rosną równiej, a psy zombie pojawiają się od fali 7.
