@@ -18,7 +18,8 @@ T = {
    ("Languages", "English, Polish, German, Spanish, Brazilian Portuguese, Ukrainian"),
    ("Modes", "Expeditions, Endless, Hardcore, New Game+, 2-player Wi-Fi co-op; plays fully offline"),
    ("Website", '<a href="/">crashwoodgame.com</a>'), ("Google Play", f'<a href="{STORE}">com.crashwood.game</a>'),
-   ("Press contact", '<a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>')],
+   ("Press contact", '<a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>'),
+   ("Social", '<a href="https://www.tiktok.com/@crashwoodgame">TikTok</a> &middot; <a href="https://www.youtube.com/@crashwoodgame">YouTube</a> &middot; <a href="https://www.facebook.com/profile.php?id=61597299127589">Facebook</a>')],
   about="Description", about_p=[
    "Your plane went down over a dark forest. Crashwood is a survival base-defense game: pitch your tent, find the other survivors and hold your camp against 100 waves of the undead.",
    "Between waves you have a few minutes to roam a randomly generated forest: chop trees, hunt, fish, open supply crates from the wreck and explore caves. Then night falls, the horde comes, and everything you built has to hold."],
@@ -49,7 +50,8 @@ T = {
    ("Języki", "polski, angielski, niemiecki, hiszpański, portugalski (Brazylia), ukraiński"),
    ("Tryby", "wyprawy, tryb bez końca, Hardcore, Nowa Gra+, kooperacja dla 2 graczy przez Wi-Fi; działa w pełni offline"),
    ("Strona", '<a href="/?lang=pl">crashwoodgame.com</a>'), ("Google Play", f'<a href="{STORE}">com.crashwood.game</a>'),
-   ("Kontakt dla prasy", '<a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>')],
+   ("Kontakt dla prasy", '<a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>'),
+   ("Media społecznościowe", '<a href="https://www.tiktok.com/@crashwoodgame">TikTok</a> &middot; <a href="https://www.youtube.com/@crashwoodgame">YouTube</a> &middot; <a href="https://www.facebook.com/profile.php?id=61597299127589">Facebook</a>')],
   about="Opis", about_p=[
    "Twój samolot spadł nad ciemnym lasem. Crashwood to survival z obroną obozu: rozbij namiot, odnajdź innych rozbitków i obroń obóz przed 100 falami nieumarłych.",
    "Między falami masz kilka minut na wyprawę do losowo generowanego lasu: ścinasz drzewa, polujesz, łowisz ryby, otwierasz skrzynie z wraku i zwiedzasz jaskinie. Potem zapada noc, nadchodzi horda i wszystko, co zbudowałeś, musi wytrzymać."],
