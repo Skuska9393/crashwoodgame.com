@@ -1,5 +1,0 @@
-<!doctype html><meta charset="utf-8"><title>relay</title><body>relay
-<script>
-(async()=>{const out={};for(const n of ['post1.jpg']){const r=await fetch('/media/fb/'+n+'?v=1');out[n]=await r.arrayBuffer();}
-if(window.opener){window.opener.postMessage({crashwoodRelay:out},'https://www.facebook.com');document.body.append(' sent');}else{document.body.append(' no opener');}})();
-</script>
