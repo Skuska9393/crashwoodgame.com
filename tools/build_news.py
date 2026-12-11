@@ -297,6 +297,8 @@ def build_sitemap(posts):
     for p in posts:
         pa = [("en", post_url(p, "en")), ("pl", post_url(p, "pl")), ("x-default", post_url(p, "en"))]
         out += u(post_url(p, "en"), p["date"].isoformat(), pa) + u(post_url(p, "pl"), p["date"].isoformat(), pa)
+    pr = [("en", f"{SITE}/press/"), ("pl", f"{SITE}/pl/press/"), ("x-default", f"{SITE}/press/")]
+    out += u(f"{SITE}/press/", "2026-12-11", pr) + u(f"{SITE}/pl/press/", "2026-12-11", pr)
     out += u(f"{SITE}/privacy/", "2026-12-04")
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                          'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + out + "</urlset>\n")
