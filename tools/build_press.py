@@ -12,7 +12,7 @@ T = {
   desc="Facts, description, screenshots, logos, trailer and contact for Crashwood: Survive the Night, a survival base-defense game for Android.",
   lead="Everything you need to write about Crashwood: facts, description, screenshots, logos and the trailer. All images may be used in articles and videos about the game.",
   facts="Factsheet", fact_rows=[
-   ("Title", "Crashwood: Survive the Night"), ("Developer", "Kamil Pęcherski with his son Maks (8), Poland"),
+   ("Title", "Crashwood: Survive the Night"), ("Developer", "Kamil Pęcherski with his son Maks (7), Poland"),
    ("Platforms", "Android 7.0+ phones and tablets, Google TV / Android TV"), ("Release", "December 2026 on Google Play (now in closed beta)"),
    ("Price", "Free to play, optional rewarded ads, no pay-to-win"), ("Engine", "Godot 4"),
    ("Languages", "English, Polish, German, Spanish, Brazilian Portuguese, Ukrainian"),
@@ -31,7 +31,7 @@ T = {
    "8 survivors with their own quests, jobs in camp and unique gear",
    "Touch, gamepad, keyboard and mouse, TV remote; 25 achievements and leaderboards in Google Play Games, cloud saves"],
   dev="About the developer", dev_p=[
-   "Crashwood is made by Kamil Pęcherski, a solo developer from Poland, together with his 8-year-old son Maks. Maks comes up with ideas, monsters and story, and tests every new version; Kamil builds the game in the open-source Godot engine.",
+   "Crashwood is made by Kamil Pęcherski, a solo developer from Poland, together with his 7-year-old son Maks. Maks comes up with ideas, monsters and story, and tests every new version; Kamil builds the game in the open-source Godot engine.",
    "The game started in September 2026 as a project at home and grew with feedback from early testers in the closed beta."],
   video="Trailer", video_dl="Download the trailer (MP4, 1080p)",
   shots="Screenshots", shots_note="Click a screenshot for the full 1280×720 image. Full-size PNGs are in the ZIP below.",
@@ -43,7 +43,7 @@ T = {
   desc="Fakty, opis, zrzuty ekranu, logo, zwiastun i kontakt do gry Crashwood: Przetrwaj noc, survivalu z obroną obozu na Androida.",
   lead="Wszystko, czego potrzeba, żeby napisać o Crashwood: fakty, opis, zrzuty ekranu, logo i zwiastun. Wszystkie obrazy można używać w artykułach i filmach o grze.",
   facts="Najważniejsze fakty", fact_rows=[
-   ("Tytuł", "Crashwood: Survive the Night"), ("Twórcy", "Kamil Pęcherski z synem Maksem (8 lat), Polska"),
+   ("Tytuł", "Crashwood: Survive the Night"), ("Twórcy", "Kamil Pęcherski z synem Maksem (7 lat), Polska"),
    ("Platformy", "Android 7.0+ (telefony i tablety), Google TV / Android TV"), ("Premiera", "grudzień 2026 w Google Play (teraz zamknięte testy)"),
    ("Cena", "za darmo, opcjonalne reklamy za nagrodę, bez płacenia za przewagę"), ("Silnik", "Godot 4"),
    ("Języki", "polski, angielski, niemiecki, hiszpański, portugalski (Brazylia), ukraiński"),
@@ -62,7 +62,7 @@ T = {
    "8 rozbitków z własnymi zadaniami, pracą w obozie i unikalnym sprzętem",
    "Ekran dotykowy, pad, klawiatura i mysz, pilot do TV; 25 osiągnięć i rankingi w Google Play Games, zapis w chmurze"],
   dev="O twórcy", dev_p=[
-   "Crashwood tworzy Kamil Pęcherski, niezależny twórca z Polski, razem z 8-letnim synem Maksem. Maks wymyśla pomysły, potwory i fabułę oraz testuje każdą nową wersję, a Kamil buduje grę w otwartym silniku Godot.",
+   "Crashwood tworzy Kamil Pęcherski, niezależny twórca z Polski, razem z 7-letnim synem Maksem. Maks wymyśla pomysły, potwory i fabułę oraz testuje każdą nową wersję, a Kamil buduje grę w otwartym silniku Godot.",
    "Gra powstaje od września 2026 jako domowy projekt i rośnie dzięki uwagom testerów z zamkniętej bety."],
   video="Zwiastun", video_dl="Pobierz zwiastun (MP4, 1080p)",
   shots="Zrzuty ekranu", shots_note="Kliknij zrzut, żeby otworzyć obraz 1280×720. Pełne pliki PNG są w paczce ZIP poniżej.",
