@@ -1,0 +1,33 @@
+slug: videos
+date: 2026-12-16
+image: img/news/filmiki
+---en
+title: Crashwood clips on YouTube, TikTok and Facebook
+summary: We started posting short clips straight from the game. You can watch them on the site and follow the camp on YouTube, TikTok and Facebook.
+
+For the last few days we have been posting short clips from Crashwood. No trailer voice and no fancy edits, just moments from real games: a night that was supposed to be quiet, a horde at the tent met with a flamethrower, and a walk back to camp on wave 14 with 1 HP.
+
+You can watch them in the new [Videos](/#videos) section on the home page. They load only when you press play, so the site stays fast.
+
+## Where to follow us
+
+- YouTube: [@crashwoodgame](https://www.youtube.com/@crashwoodgame)
+- TikTok: [@crashwoodgame](https://www.tiktok.com/@crashwoodgame)
+- Facebook: [Crashwood](https://www.facebook.com/profile.php?id=61597299127589)
+
+New clips come every few days. Maks (7) is already planning a series where he draws a monster on paper and we turn it into a real enemy in the game.
+---pl
+title: Filmiki z Crashwood na YouTube, TikToku i Facebooku
+summary: Zaczęliśmy wrzucać krótkie filmiki prosto z gry. Obejrzysz je na stronie, a obóz możesz obserwować na YouTube, TikToku i Facebooku.
+
+Od kilku dni wrzucamy krótkie filmiki z Crashwood. Bez lektora i bez fajerwerków w montażu, po prostu chwile z prawdziwych rozgrywek: noc, która miała być spokojna, horda pod namiotem przywitana miotaczem ognia i powrót do obozu na 14. fali z 1 HP.
+
+Obejrzysz je w nowej sekcji [Filmiki](/?lang=pl#videos) na stronie głównej. Ładują się dopiero po kliknięciu, więc strona dalej działa szybko.
+
+## Gdzie nas obserwować
+
+- YouTube: [@crashwoodgame](https://www.youtube.com/@crashwoodgame)
+- TikTok: [@crashwoodgame](https://www.tiktok.com/@crashwoodgame)
+- Facebook: [Crashwood](https://www.facebook.com/profile.php?id=61597299127589)
+
+Nowe filmiki co kilka dni. Maks (7 lat) już planuje serię, w której rysuje potwora na kartce, a my zamieniamy go w prawdziwego wroga w grze.
