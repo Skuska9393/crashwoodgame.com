@@ -13,7 +13,7 @@ T = {
   lead="Everything you need to write about Crashwood: facts, description, screenshots, logos and the trailer. All images may be used in articles and videos about the game.",
   facts="Factsheet", fact_rows=[
    ("Title", "Crashwood: Survive the Night"), ("Developer", "Kamil Pęcherski with his son Maks (7), Poland"),
-   ("Platforms", "Android 7.0+ phones and tablets, Google TV / Android TV"), ("Release", "Coming soon to Google Play (closed beta completed in December 2026)"),
+   ("Platforms", "Android 7.0+ phones and tablets, Google TV / Android TV"), ("Release", "Coming soon to Google Play"),
    ("Price", "Free to play, optional rewarded ads, no pay-to-win"), ("Engine", "Godot 4"),
    ("Languages", "English, Polish, German, Spanish, Brazilian Portuguese, Ukrainian"),
    ("Modes", "Expeditions, Endless, Hardcore, New Game+, 2-player Wi-Fi co-op; plays fully offline"),
@@ -45,7 +45,7 @@ T = {
   lead="Wszystko, czego potrzeba, żeby napisać o Crashwood: fakty, opis, zrzuty ekranu, logo i zwiastun. Wszystkie obrazy można używać w artykułach i filmach o grze.",
   facts="Najważniejsze fakty", fact_rows=[
    ("Tytuł", "Crashwood: Survive the Night"), ("Twórcy", "Kamil Pęcherski z synem Maksem (7 lat), Polska"),
-   ("Platformy", "Android 7.0+ (telefony i tablety), Google TV / Android TV"), ("Premiera", "wkrótce w Google Play (zamknięte testy zakończone w grudniu 2026)"),
+   ("Platformy", "Android 7.0+ (telefony i tablety), Google TV / Android TV"), ("Premiera", "wkrótce w Google Play"),
    ("Cena", "za darmo, opcjonalne reklamy za nagrodę, bez płacenia za przewagę"), ("Silnik", "Godot 4"),
    ("Języki", "polski, angielski, niemiecki, hiszpański, portugalski (Brazylia), ukraiński"),
    ("Tryby", "wyprawy, tryb bez końca, Hardcore, Nowa Gra+, kooperacja dla 2 graczy przez Wi-Fi; działa w pełni offline"),
@@ -142,7 +142,7 @@ def page(lang):
 <div class="grid">{shots}</div>
 <h2>{t['art']}</h2>
 <div class="art"><img src="/img/logo_400.webp" width="400" height="60" alt="Crashwood logo" loading="lazy"><img src="/img/ikona.png" width="128" height="128" alt="Crashwood icon" loading="lazy"></div>
-<p><a class="btn" href="/crashwood-presskit-2026-12.zip" download>{t['dl']}</a></p>
+<p><a class="btn" href="/crashwood-presskit-2026-12b.zip" download>{t['dl']}</a></p>
 <h2>{t['dev']}</h2>
 {p(t['dev_p'])}
 <p>{t['ver_note']}</p>
