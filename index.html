@@ -27,7 +27,7 @@
 <link rel="alternate" hreflang="pl" href="https://crashwoodgame.com/?lang=pl">
 <link rel="alternate" hreflang="x-default" href="https://crashwoodgame.com/">
 <script type="application/ld+json">
-{"@context": "https://schema.org", "@type": "VideoGame", "name": "Crashwood: Survive the Night", "alternateName": "Crashwood", "url": "https://crashwoodgame.com/", "image": "https://crashwoodgame.com/img/og.jpg", "description": "Survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies. A pixel-art survival and base-defense game for Android.", "gamePlatform": "Android", "operatingSystem": "Android 7.0+", "applicationCategory": "Game", "genre": ["Survival", "Tower defense", "Action"], "inLanguage": ["en", "pl", "de", "es", "pt-BR", "uk"], "playMode": ["SinglePlayer", "CoOp"], "author": {"@type": "Person", "name": "Kamil Pęcherski"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "trailer": {"@type": "VideoObject", "name": "Crashwood trailer", "description": "Crashwood gameplay trailer", "thumbnailUrl": "https://crashwoodgame.com/img/zwiastun.jpg", "contentUrl": "https://crashwoodgame.com/zwiastun.mp4", "uploadDate": "2026-12-04T10:00:00+01:00"}, "screenshot": ["https://crashwoodgame.com/img/en/01_horda.webp"]}
+{"@context": "https://schema.org", "@type": "VideoGame", "name": "Crashwood: Survive the Night", "alternateName": "Crashwood", "url": "https://crashwoodgame.com/", "image": "https://crashwoodgame.com/img/og.jpg", "description": "Survive a plane crash, build a camp in a dark forest and hold off 100 waves of zombies. A pixel-art survival and base-defense game for Android.", "gamePlatform": "Android", "operatingSystem": "Android 7.0+", "applicationCategory": "Game", "genre": ["Survival", "Tower defense", "Action"], "inLanguage": ["en", "pl", "de", "es", "pt-BR", "uk"], "playMode": ["SinglePlayer", "CoOp"], "author": {"@type": "Person", "name": "Kamil Pęcherski"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "trailer": {"@type": "VideoObject", "name": "Crashwood trailer", "description": "Crashwood gameplay trailer", "thumbnailUrl": "https://crashwoodgame.com/img/zwiastun.jpg", "contentUrl": "https://crashwoodgame.com/zwiastun.mp4", "uploadDate": "2026-12-04T10:00:00+01:00"}, "screenshot": ["https://crashwoodgame.com/img/en/01_horda_v2.webp"]}
 </script>
 <style>
 @font-face{font-family:Rubik;font-style:normal;font-weight:400 800;font-display:swap;src:url(/fonts/rubik-a.woff2) format("woff2");unicode-range:U+0020-007E,U+00A0-00FF,U+2013-2014,U+2018-201E,U+2026,U+2022,U+2192}
@@ -162,7 +162,7 @@ h2 em{font-style:normal;color:var(--acc2)}
 /* night banner */
 .banner{position:relative;min-height:62vh;display:flex;align-items:center;overflow:hidden;padding:0}
 .banner .bg{position:absolute;inset:0;background:#0e0b07 right center/auto 100% no-repeat}
-.banner.lz .bg{background-image:url(img/noc_horda.webp)}
+.banner.lz .bg{background-image:url(img/noc_horda_v2.webp)}
 .banner::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,11,8,.95) 0%,rgba(14,11,8,.65) 45%,rgba(14,11,8,.05) 100%),linear-gradient(180deg,var(--bg2) 0%,rgba(0,0,0,0) 18%,rgba(0,0,0,0) 82%,var(--bg2) 100%)}
 .banner .wrap{position:relative;z-index:2;width:100%;padding-top:70px;padding-bottom:70px}
 .banner h2{font-size:clamp(2.2rem,6vw,4rem);max-width:600px}
@@ -601,7 +601,16 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
     </div>
     <div class="log collapsed" id="log">
       <article class="rel latest">
-        <header><span class="v">0.59 – 0.72</span><time datetime="2026-12-16"><span class="en">Dec 16, 2026</span><span class="pl">16 grudnia 2026</span></time><span class="badge">Beta</span></header>
+        <header><span class="v">0.72 – 0.73</span><time datetime="2026-12-19"><span class="en">Dec 19, 2026</span><span class="pl">19 grudnia 2026</span></time><span class="badge">Beta</span></header>
+        <h3><span class="en">Automatic sign-in and smoother controls</span><span class="pl">Automatyczne logowanie i wygodniejsze sterowanie</span></h3>
+        <ul>
+          <li><span class="en">The game signs you in to Google Play Games by itself at start, so achievements, leaderboards and cloud saves just work. If you say no twice, it stops asking.</span><span class="pl">Gra sama loguje Cię do Google Play Games przy starcie, więc osiągnięcia, rankingi i zapis w chmurze działają od razu. Jeśli dwa razy odmówisz, przestanie pytać.</span></li>
+          <li><span class="en">A gamepad or TV remote can now press the buttons on the end-of-expedition card, and the pause window always fits on screen, also on tablets.</span><span class="pl">Pad i pilot TV mogą teraz naciskać przyciski na karcie końca wyprawy, a okno pauzy zawsze mieści się na ekranie, także na tabletach.</span></li>
+          <li><span class="en">The daily streak window now closes with a tap anywhere, also inside its frame.</span><span class="pl">Okienko serii dni zamyka się dotknięciem w dowolnym miejscu, także w środku ramki.</span></li>
+        </ul>
+      </article>
+      <article class="rel">
+        <header><span class="v">0.59 – 0.71</span><time datetime="2026-12-11"><span class="en">Dec 11, 2026</span><span class="pl">11 grudnia 2026</span></time></header>
         <h3><span class="en">Winter event, Google TV and cloud saves</span><span class="pl">Zimowe wydarzenie, Google TV i zapis w chmurze</span></h3>
         <ul>
           <li><span class="en">Winter event until January 6: gift crates in the forest, zombies in Santa hats and falling snow.</span><span class="pl">Zimowe wydarzenie do 6 stycznia: prezenty w lesie, zombie w czapkach Mikołaja i padający śnieg.</span></li>
@@ -614,7 +623,6 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
           <li><span class="en">Steadier two-player games on one screen and over Wi-Fi, with gamepads, keyboard or touch.</span><span class="pl">Stabilniejsza gra we dwóch na jednym ekranie i przez Wi-Fi, na padach, klawiaturze i dotyku.</span></li>
           <li><span class="en">Fixed a crash at start on some older Android 9 phones.</span><span class="pl">Naprawiony crash przy starcie na części starszych telefonów z Androidem 9.</span></li>
           <li><span class="en">New SHARE button in the menu to send the game to a friend.</span><span class="pl">Nowy przycisk POLEĆ w menu, żeby wysłać grę znajomym.</span></li>
-          <li><span class="en">A gamepad or TV remote can now press the buttons on the end-of-expedition card, and the pause window always fits on screen, also on tablets.</span><span class="pl">Pad i pilot TV mogą teraz naciskać przyciski na karcie końca wyprawy, a okno pauzy zawsze mieści się na ekranie, także na tabletach.</span></li>
         </ul>
       </article>
       <article class="rel">
@@ -781,7 +789,7 @@ footer{background:var(--night);border-top:1px solid var(--line);padding:46px 0 4
       <div>
         <h3 class="fh"><span class="en">Press &amp; contact</span><span class="pl">Prasa i kontakt</span></h3>
         <a class="en" href="/press/">Press kit</a><a class="pl" href="/pl/press/">Materiały dla prasy</a>
-        <a href="crashwood-presskit.zip" download><span class="en">Press kit ZIP (logo, icon, screenshots)</span><span class="pl">Paczka ZIP (logo, ikona, zrzuty)</span></a>
+        <a href="crashwood-presskit-2026-12.zip" download><span class="en">Press kit ZIP (logo, icon, screenshots)</span><span class="pl">Paczka ZIP (logo, ikona, zrzuty)</span></a>
         <a href="mailto:contact@crashwoodgame.com">contact@crashwoodgame.com</a>
       </div>
     </div>
@@ -858,7 +866,7 @@ function renderSurvivors(){
       <h3>${name}</h3><div class="role">${bi(rEn,rPl)}</div><p class="item"><b>${bi(iEn,iPl)}</b>${bi(dEn,dPl)}</p></div>`));
   });
 }
-function shotSrc(i){return `img/${lang}/${SHOTS[i]}.webp`;}
+function shotSrc(i){return `img/${lang}/${SHOTS[i]}_v2.webp`;}
 function renderGallery(){
   const box=document.getElementById("gallery-grid"); box.innerHTML="";
   SHOTS.forEach((s,i)=>{

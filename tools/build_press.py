@@ -13,7 +13,7 @@ T = {
   lead="Everything you need to write about Crashwood: facts, description, screenshots, logos and the trailer. All images may be used in articles and videos about the game.",
   facts="Factsheet", fact_rows=[
    ("Title", "Crashwood: Survive the Night"), ("Developer", "Kamil Pęcherski with his son Maks (7), Poland"),
-   ("Platforms", "Android 7.0+ phones and tablets, Google TV / Android TV"), ("Release", "December 2026 on Google Play (now in closed beta)"),
+   ("Platforms", "Android 7.0+ phones and tablets, Google TV / Android TV"), ("Release", "Coming soon to Google Play (closed beta completed in December 2026)"),
    ("Price", "Free to play, optional rewarded ads, no pay-to-win"), ("Engine", "Godot 4"),
    ("Languages", "English, Polish, German, Spanish, Brazilian Portuguese, Ukrainian"),
    ("Modes", "Expeditions, Endless, Hardcore, New Game+, 2-player Wi-Fi co-op; plays fully offline"),
@@ -35,7 +35,7 @@ T = {
    "Crashwood is made by Kamil Pęcherski, a solo developer from Poland, together with his 7-year-old son Maks. Maks comes up with ideas, monsters and story, and tests every new version; Kamil builds the game in the open-source Godot engine.",
    "The game started in September 2026 as a project at home and grew with feedback from early testers in the closed beta."],
   video="Trailer", video_dl="Download the trailer (MP4, 1080p)",
-  shots="Screenshots", shots_note="Click a screenshot for the full 1280×720 image. Full-size PNGs are in the ZIP below.",
+  shots="Screenshots", shots_note="Click a screenshot for the full 1280×720 image. Full-size 1920×1080 PNGs (version 0.73, December 2026) are in the ZIP below.",
   caps=["The horde at night", "The Butcher boss", "Weapons and upgrades", "Survivors", "Inside the tent", "Night", "Storm", "A new forest every run"],
   art="Logo and art", dl="Download everything (ZIP: logo, icon, feature graphic, key art, screenshots EN and PL)",
   enemies="Enemies", back="Back to the game", ver_note="Last updated December 2026."),
@@ -45,7 +45,7 @@ T = {
   lead="Wszystko, czego potrzeba, żeby napisać o Crashwood: fakty, opis, zrzuty ekranu, logo i zwiastun. Wszystkie obrazy można używać w artykułach i filmach o grze.",
   facts="Najważniejsze fakty", fact_rows=[
    ("Tytuł", "Crashwood: Survive the Night"), ("Twórcy", "Kamil Pęcherski z synem Maksem (7 lat), Polska"),
-   ("Platformy", "Android 7.0+ (telefony i tablety), Google TV / Android TV"), ("Premiera", "grudzień 2026 w Google Play (teraz zamknięte testy)"),
+   ("Platformy", "Android 7.0+ (telefony i tablety), Google TV / Android TV"), ("Premiera", "wkrótce w Google Play (zamknięte testy zakończone w grudniu 2026)"),
    ("Cena", "za darmo, opcjonalne reklamy za nagrodę, bez płacenia za przewagę"), ("Silnik", "Godot 4"),
    ("Języki", "polski, angielski, niemiecki, hiszpański, portugalski (Brazylia), ukraiński"),
    ("Tryby", "wyprawy, tryb bez końca, Hardcore, Nowa Gra+, kooperacja dla 2 graczy przez Wi-Fi; działa w pełni offline"),
@@ -67,7 +67,7 @@ T = {
    "Crashwood tworzy Kamil Pęcherski, niezależny twórca z Polski, razem z 7-letnim synem Maksem. Maks wymyśla pomysły, potwory i fabułę oraz testuje każdą nową wersję, a Kamil buduje grę w otwartym silniku Godot.",
    "Gra powstaje od września 2026 jako domowy projekt i rośnie dzięki uwagom testerów z zamkniętej bety."],
   video="Zwiastun", video_dl="Pobierz zwiastun (MP4, 1080p)",
-  shots="Zrzuty ekranu", shots_note="Kliknij zrzut, żeby otworzyć obraz 1280×720. Pełne pliki PNG są w paczce ZIP poniżej.",
+  shots="Zrzuty ekranu", shots_note="Kliknij zrzut, żeby otworzyć obraz 1280×720. Pełne pliki PNG 1920×1080 (wersja 0.73, grudzień 2026) są w paczce ZIP poniżej.",
   caps=["Horda nocą", "Boss Rzeźnik", "Bronie i ulepszenia", "Rozbitkowie", "Wnętrze namiotu", "Noc", "Burza", "Nowy las w każdej grze"],
   art="Logo i grafiki", dl="Pobierz wszystko (ZIP: logo, ikona, grafika promocyjna, key art, zrzuty EN i PL)",
   enemies="Przeciwnicy", back="Wróć do gry", ver_note="Ostatnia aktualizacja: grudzień 2026."),
@@ -91,7 +91,7 @@ def page(lang):
     url = f"{SITE}/{t['path']}/"
     rows = "".join(f"<tr><th>{k}</th><td>{v}</td></tr>" for k, v in t["fact_rows"])
     shots = "".join(
-        f'<figure><a href="/img/{lang}/{s}.webp"><img src="/img/{lang}/{s}.webp" width="1280" height="720" alt="{c}" loading="lazy" decoding="async"></a><figcaption>{c}</figcaption></figure>'
+        f'<figure><a href="/img/{lang}/{s}_v2.webp"><img src="/img/{lang}/{s}_v2.webp" width="1280" height="720" alt="{c}" loading="lazy" decoding="async"></a><figcaption>{c}</figcaption></figure>'
         for s, c in zip(SHOTS, t["caps"]))
     p = lambda xs: "".join(f"<p>{x}</p>" for x in xs)
     return f"""<!doctype html>
@@ -127,7 +127,7 @@ def page(lang):
 <main><article>
 <h1>{t['h1']}</h1>
 <p class="lead">{t['lead']}</p>
-<div class="hero"><img src="/img/noc_horda.webp" width="1600" height="781" alt="Crashwood" fetchpriority="high" decoding="async"></div>
+<div class="hero"><img src="/img/noc_horda_v2.webp" width="1600" height="781" alt="Crashwood" fetchpriority="high" decoding="async"></div>
 <h2>{t['facts']}</h2>
 <table class="facts">{rows}</table>
 <h2>{t['about']}</h2>
@@ -142,7 +142,7 @@ def page(lang):
 <div class="grid">{shots}</div>
 <h2>{t['art']}</h2>
 <div class="art"><img src="/img/logo_400.webp" width="400" height="60" alt="Crashwood logo" loading="lazy"><img src="/img/ikona.png" width="128" height="128" alt="Crashwood icon" loading="lazy"></div>
-<p><a class="btn" href="/crashwood-presskit.zip" download>{t['dl']}</a></p>
+<p><a class="btn" href="/crashwood-presskit-2026-12.zip" download>{t['dl']}</a></p>
 <h2>{t['dev']}</h2>
 {p(t['dev_p'])}
 <p>{t['ver_note']}</p>
