@@ -1,6 +1,0 @@
-<!doctype html><meta charset=utf-8><button id=b style="font-size:40px;padding:30px">COPY</button><pre id=s>...</pre>
-<script>
-let b64=null;const n=new URLSearchParams(location.search).get('f');
-(async()=>{const r=await fetch('/media/v/'+n);const buf=new Uint8Array(await r.arrayBuffer());let s='';for(let i=0;i<buf.length;i+=32768)s+=String.fromCharCode.apply(null,buf.subarray(i,i+32768));b64='CWVID:'+n+':'+btoa(s);document.getElementById('s').textContent='ready '+buf.length;})();
-document.getElementById('b').onclick=async()=>{try{await navigator.clipboard.writeText(b64);document.getElementById('s').textContent='copied '+b64.length;}catch(e){document.getElementById('s').textContent='err '+e;}};
-</script>
