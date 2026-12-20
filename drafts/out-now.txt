@@ -1,0 +1,25 @@
+slug: out-now
+date: DATA-PREMIERY
+image: img/news/wkrotce
+---en
+title: Crashwood is out on Google Play
+summary: It's here. Crashwood: Survive the Night is free on Google Play for Android phones, tablets and Google TV.
+
+It's here. **Crashwood: Survive the Night** is out on Google Play, for free.
+
+I made it together with my son Maks (7). He comes up with monsters and ideas and tests every version. Three months, more than 70 versions and a lot of evenings later, anyone can play it.
+
+[Get it on Google Play](https://play.google.com/store/apps/details?id=com.crashwood.game)
+
+If you like it, a rating on Google Play helps us a lot. And if something breaks, write to contact@crashwoodgame.com.
+---pl
+title: Crashwood jest już w Google Play
+summary: Jest! Crashwood: Survive the Night jest za darmo w Google Play na telefony, tablety i Google TV z Androidem.
+
+Jest! **Crashwood: Survive the Night** jest już w Google Play, za darmo.
+
+Zrobiłem go razem z synem Maksem (7). On wymyśla potwory i pomysły i testuje każdą wersję. Po trzech miesiącach, ponad 70 wersjach i wielu wieczorach może w niego zagrać każdy.
+
+[Pobierz z Google Play](https://play.google.com/store/apps/details?id=com.crashwood.game)
+
+Jeśli Ci się spodoba, ocena w Google Play bardzo nam pomoże. A jeśli coś nie działa, napisz na contact@crashwoodgame.com.

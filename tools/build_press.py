@@ -13,7 +13,7 @@ T = {
   lead="Everything you need to write about Crashwood: facts, description, screenshots, logos and the trailer. All images may be used in articles and videos about the game.",
   facts="Factsheet", fact_rows=[
    ("Title", "Crashwood: Survive the Night"), ("Developer", "Kamil Pęcherski with his son Maks (7), Poland"),
-   ("Platforms", "Android 7.0+ phones and tablets, Google TV / Android TV"), ("Release", "Coming soon to Google Play"),
+   ("Platforms", "Android 7.0+ phones and tablets, Google TV / Android TV"), ("Release", "Out now on Google Play (December 2026)"),
    ("Price", "Free to play, optional rewarded ads, no pay-to-win"), ("Engine", "Godot 4"),
    ("Languages", "English, Polish, German, Spanish, Brazilian Portuguese, Ukrainian"),
    ("Modes", "Expeditions, Endless, Hardcore, New Game+, 2-player Wi-Fi co-op; plays fully offline"),
@@ -45,7 +45,7 @@ T = {
   lead="Wszystko, czego potrzeba, żeby napisać o Crashwood: fakty, opis, zrzuty ekranu, logo i zwiastun. Wszystkie obrazy można używać w artykułach i filmach o grze.",
   facts="Najważniejsze fakty", fact_rows=[
    ("Tytuł", "Crashwood: Survive the Night"), ("Twórcy", "Kamil Pęcherski z synem Maksem (7 lat), Polska"),
-   ("Platformy", "Android 7.0+ (telefony i tablety), Google TV / Android TV"), ("Premiera", "wkrótce w Google Play"),
+   ("Platformy", "Android 7.0+ (telefony i tablety), Google TV / Android TV"), ("Premiera", "już w Google Play (grudzień 2026)"),
    ("Cena", "za darmo, opcjonalne reklamy za nagrodę, bez płacenia za przewagę"), ("Silnik", "Godot 4"),
    ("Języki", "polski, angielski, niemiecki, hiszpański, portugalski (Brazylia), ukraiński"),
    ("Tryby", "wyprawy, tryb bez końca, Hardcore, Nowa Gra+, kooperacja dla 2 graczy przez Wi-Fi; działa w pełni offline"),
