@@ -1,5 +1,5 @@
 slug: out-now
-date: DATA-PREMIERY
+date: 2026-12-24
 image: img/news/wkrotce
 ---en
 title: Crashwood is out on Google Play
