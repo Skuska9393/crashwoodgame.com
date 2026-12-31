@@ -3,7 +3,9 @@ date: 2026-12-19
 image: img/news/wkrotce
 ---en
 title: Crashwood is coming soon to Google Play
-summary: The closed test is done. Thank you to every tester! The game is now going to Google for review, and the launch comes as soon as they approve it.
+summary: Update: the game is out now on Google Play. This is our post from December 19, just before the launch.
+
+**Update:** Crashwood is out now, for free, on [Google Play](https://play.google.com/store/apps/details?id=com.crashwood.game).
 
 The closed test is done. Thank you to everyone who installed Crashwood, played it and told us what was broken. Your reports made the game a lot better.
 
@@ -14,7 +16,9 @@ The game is now going to Google for review. The launch comes as soon as they app
 - Facebook: [Crashwood](https://www.facebook.com/profile.php?id=61597299127589)
 ---pl
 title: Crashwood wkrótce w Google Play
-summary: Test zamknięty zaliczony! Dziękujemy wszystkim testerom. Grę wysyłamy teraz do Google, a premiera będzie, gdy tylko ją zatwierdzą.
+summary: Aktualizacja: gra jest już w Google Play. To wpis z 19 grudnia, tuż sprzed premiery.
+
+**Aktualizacja:** Crashwood jest już dostępny za darmo w [Google Play](https://play.google.com/store/apps/details?id=com.crashwood.game).
 
 Test zamknięty zaliczony! Dziękujemy wszystkim, którzy zainstalowali Crashwood, grali i pisali, co nie działa. Dzięki Wam gra jest dużo lepsza.
 

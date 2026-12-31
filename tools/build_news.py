@@ -27,14 +27,15 @@ import shutil
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://crashwoodgame.com"
+STORE = "https://play.google.com/store/apps/details?id=com.crashwood.game"
 LANGS = {
-    "en": {"dir": "news", "name": "News", "all": "All news", "home": "/", "join": "/#join",
-           "join_txt": "Join the beta", "read": "Read more", "other": "pl", "other_lbl": "PL",
+    "en": {"dir": "news", "name": "News", "all": "All news", "home": "/", "join": STORE,
+           "join_txt": "Get it on Google Play", "read": "Read more", "other": "pl", "other_lbl": "PL",
            "list_title": "Crashwood news", "list_desc": "News, devlogs and update notes from Crashwood, a survival game about holding a forest camp against waves of zombies.",
            "kicker": "News", "h2": "From the <em>camp</em>", "lead": "Devlogs and bigger updates, in more detail than the patch notes.",
            "back": "Back to the game", "ver": "Version", "locale": "en_US"},
-    "pl": {"dir": "pl/aktualnosci", "name": "Aktualności", "all": "Wszystkie aktualności", "home": "/?lang=pl", "join": "/?lang=pl#join",
-           "join_txt": "Dołącz do testów", "read": "Czytaj dalej", "other": "en", "other_lbl": "EN",
+    "pl": {"dir": "pl/aktualnosci", "name": "Aktualności", "all": "Wszystkie aktualności", "home": "/?lang=pl", "join": STORE,
+           "join_txt": "Pobierz z Google Play", "read": "Czytaj dalej", "other": "en", "other_lbl": "EN",
            "list_title": "Aktualności Crashwood", "list_desc": "Aktualności, dzienniki twórcy i opisy aktualizacji gry Crashwood, survivalu o obronie obozu w lesie przed falami zombie.",
            "kicker": "Aktualności", "h2": "Wieści z <em>obozu</em>", "lead": "Dzienniki twórcy i większe aktualizacje, opisane dokładniej niż w dzienniku zmian.",
            "back": "Wróć do gry", "ver": "Wersja", "locale": "pl_PL"},
@@ -221,7 +222,7 @@ def build_post(post, lang):
 {hero}
 {body_html(P['body'])}
 </article>
-<div class="cta"><b>{'Want to play before everyone else?' if lang == 'en' else 'Chcesz zagrać przed innymi?'}</b><a class="btn" href="{L['join']}">{L['join_txt']}</a></div>
+<div class="cta"><b>{'Crashwood is out now, for free' if lang == 'en' else 'Crashwood jest już dostępny, za darmo'}</b><a class="btn" href="{L['join']}">{L['join_txt']}</a></div>
 </main>"""
     og = f"{SITE}/{img}_1200.webp" if img else None
     write(f"{L['dir']}/{post['slug']}/index.html",

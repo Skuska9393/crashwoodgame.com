@@ -3,7 +3,7 @@ date: 2026-12-04
 image: img/news/strona
 ---en
 title: Crashwood has a home on the web
-summary: The game now has its own site with the trailer, the bestiary, the survivors and patch notes. Here is what we are working on before the closed test.
+summary: The game now has its own site with the trailer, the bestiary, the survivors and patch notes. Here is where the game stands and what comes next.
 
 Crashwood finally has its own place on the internet: **crashwoodgame.com**. You will find the trailer, screenshots, every monster from the bestiary, the eight survivors you can meet in the forest and the full list of changes.
 
@@ -15,10 +15,10 @@ The game already has 100 waves, a day and night cycle, weather, caves with bosse
 
 ## What comes next
 
-We are preparing a closed test on Google Play. If you want to play before everyone else, use the **Join the beta** button on the home page. We will post every bigger update here.
+**Update:** Crashwood is out now, for free, on [Google Play](https://play.google.com/store/apps/details?id=com.crashwood.game). We will post every bigger update here.
 ---pl
 title: Crashwood ma swoją stronę
-summary: Gra ma już własną stronę ze zwiastunem, bestiariuszem, rozbitkami i dziennikiem zmian. Oto nad czym pracujemy przed testami zamkniętymi.
+summary: Gra ma już własną stronę ze zwiastunem, bestiariuszem, rozbitkami i dziennikiem zmian. Oto na jakim etapie jest gra i co dalej.
 
 Crashwood ma wreszcie swoje miejsce w sieci: **crashwoodgame.com**. Znajdziesz tu zwiastun, zrzuty ekranu, wszystkie potwory z bestiariusza, ośmiu rozbitków, których spotkasz w lesie, i pełną listę zmian.
 
@@ -30,4 +30,4 @@ Gra ma już 100 fal, cykl dnia i nocy, pogodę, jaskinie z bossami, wyprawy ze s
 
 ## Co dalej
 
-Przygotowujemy testy zamknięte w Google Play. Jeśli chcesz zagrać przed innymi, kliknij **Dołącz do testów** na stronie głównej. Każdą większą aktualizację opiszemy właśnie tutaj.
+**Aktualizacja:** Crashwood jest już dostępny za darmo w [Google Play](https://play.google.com/store/apps/details?id=com.crashwood.game). Każdą większą aktualizację opiszemy właśnie tutaj.
